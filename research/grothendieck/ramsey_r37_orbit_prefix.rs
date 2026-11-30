@@ -1,0 +1,15 @@
+// Generate (3,k) parents to supplied order (optional second argument k, default 7), adding only vertices of maximum
+// degree (one maximum can always be deleted). Invariant hash selects a bucket;
+// exact isomorphism is checked within it. Count the next two ordered labels.
+use std::collections::HashMap;
+type G=Vec<u16>;
+fn hash(mut x:u64)->u64{x^=x>>30;x=x.wrapping_mul(0xbf58476d1ce4e5b9);x^=x>>27;x=x.wrapping_mul(0x94d049bb133111eb);x^(x>>31)}
+fn colors(g:&G)->Vec<u64>{let mut c:Vec<_>=g.iter().map(|x|hash(1+x.count_ones() as u64)).collect();for _ in 0..3{c=g.iter().enumerate().map(|(i,&row)|{let mut m=row;let mut x=c[i].rotate_left(23);while m!=0{x=x.wrapping_add(c[m.trailing_zeros() as usize]);m&=m-1}hash(x)}).collect()}c}
+fn isos(g:&G,c:&[u64],h:&G,d:&[u64],all:bool)->u64{let n=g.len();let opts:Vec<u16>=c.iter().map(|v|d.iter().enumerate().filter(|(_,w)|*w==v).map(|(j,_)|1u16<<j).sum()).collect();let mut vs:Vec<_>=(0..n).collect();vs.sort_unstable_by_key(|&v|opts[v].count_ones());
+ fn visit(g:&G,h:&G,opts:&[u16],vs:&[usize],p:&mut [usize],free:u16,k:usize,all:bool)->u64{if k==vs.len(){return 1}let i=vs[k];let mut m=opts[i]&free;for &j in &vs[..k]{m&=if g[i]&(1<<j)!=0{h[p[j]]}else{!h[p[j]]};if m==0{return 0}}let mut cnt=0;while m!=0{let b=m&m.wrapping_neg();m^=b;p[i]=b.trailing_zeros() as usize;cnt+=visit(g,h,opts,vs,p,free^b,k+1,all);if !all && cnt>0{break}}cnt}visit(g,h,&opts,&vs,&mut vec![0;n],(1<<n)-1,0,all)}
+fn main(){let cap:usize=std::env::args().nth(1).unwrap().parse().unwrap();let target:u32=std::env::args().nth(2).map(|s|s.parse().unwrap()).unwrap_or(7);assert!(cap<=14 && target>=3);let mut level=vec![(vec![],vec![])];let mut expected=1;
+ for n in 0..=cap{let mut nxt:HashMap<u64,Vec<(G,Vec<u64>)>>=HashMap::new();let mut total=0u128;let mut one=0u128;let mut two=0u128;let fac=(1..=n as u128).product::<u128>();
+ for (g,c) in &level{let w=fac/isos(g,c,g,c,true) as u128;total+=w;let mut ind=vec![0u16];for i in 0..n{for j in 0..ind.len(){if ind[j]&g[i]==0{ind.push(ind[j]|(1<<i))}}}let six:Vec<_>=ind.iter().copied().filter(|s|s.count_ones()==target-1).collect();let ms:Vec<_>=ind.iter().copied().filter(|m|six.iter().all(|s|m&s!=0)).collect();one+=ms.len() as u128*w;
+ if n==cap{let five:Vec<_>=ind.iter().copied().filter(|s|s.count_ones()==target-2).collect();let mut num=0u64;for (j,&a) in ms.iter().enumerate(){for (k,&b) in ms[..=j].iter().enumerate(){let f=if j==k{1}else{2};if a&b==0{num+=f}if five.iter().all(|&s|(a|b)&s!=0){num+=f}}}two+=num as u128*w;continue}
+ for m in ms{let deg=m.count_ones();if g.iter().enumerate().any(|(i,row)|row.count_ones()+((m>>i)&1) as u32>deg){continue}let mut h=g.clone();for (i,row) in h.iter_mut().enumerate(){*row|=((m>>i)&1)<<n}h.push(m);let d=colors(&h);let key=d.iter().fold(0u64,|a,b|a.wrapping_add(*b));let bucket=nxt.entry(key).or_default();if !bucket.iter().any(|(z,t)|isos(&h,&d,z,t,false)>0){bucket.push((h,d));}}}
+ println!("{n} {} {total} next={one}",level.len());assert_eq!(total,expected);expected=one;if n==cap{println!("n={} labeled={two}",cap+2)}level=nxt.into_values().flatten().collect();}}
