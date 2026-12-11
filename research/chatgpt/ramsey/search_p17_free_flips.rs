@@ -1,0 +1,11 @@
+// Unrestricted link repair with only 0..16 fixed. Input masks are checkpoint data;
+// output is accepted as a graph only after an independent clique check.
+use std::{env,fs};
+type Q=u64;
+struct R(u64);impl R{fn next(&mut self)->u64{let mut x=self.0;x^=x<<13;x^=x>>7;x^=x<<17;self.0=x;x}fn idx(&mut self,n:usize)->usize{(self.next()%n as u64)as usize}}
+#[inline]fn pop(s:&mut u64)->usize{let x=s.trailing_zeros()as usize;*s&=*s-1;x}
+fn tr(g:&[u64],mut s:u64)->i32{let mut r=0;while s!=0{let i=pop(&mut s);let mut t=s&g[i];while t!=0{let j=pop(&mut t);r+=(t&g[j]).count_ones()as i32;}}r}
+fn append(g:&[u64],mut s:u64,pre:u64,k:usize,res:&mut Vec<Q>){if k==0{res.push(pre);return}while s.count_ones()as usize>=k{let i=pop(&mut s);append(g,s&g[i],pre|1<<i,k-1,res)}}
+fn main(){let a:Vec<_>=env::args().collect();let n:usize=a[1].parse().unwrap();let steps:i32=a[2].parse().unwrap();let mut rng=R(a[3].parse().unwrap());let base:Vec<u64>=fs::read_to_string(&a[4]).unwrap().split_whitespace().map(|s|s.parse().unwrap()).collect();let m=base.len();let full=(1u64<<n)-1;let mut h=vec![vec![0u64;n];2];for i in 0..n{for j in 0..i{let c=if i<m {(base[i]>>j&1)as usize}else{rng.idx(2)};h[c][i]|=1<<j;h[c][j]|=1<<i;}}let mut best=usize::MAX;let mut besth=h.clone();let mut bad=Vec::new();let mut age=vec![vec![-500;n];n];let mut stale=0;let mut kick=0;
+for it in 0..steps{if it==0 || stale>6000 {if it!=0{h=besth.clone();kick=25;stale=0;}bad.clear();for b in 0..2{append(&h[b],full,0,5,&mut bad)}}if bad.len()<best{best=bad.len();besth=h.clone();stale=0;fs::write(&a[5],h[1].iter().map(|x|format!("{}\n",x)).collect::<String>()).unwrap();if best==0{break}}stale+=1;let mut q=bad[rng.idx(bad.len())];let mut score=i32::MIN;let(mut l,mut r)=(0,0);let noisy=kick>0||rng.idx(100)<5;if kick>0{kick-=1}while q!=0{let i=pop(&mut q);let mut t=q;while t!=0{let j=pop(&mut t);if j<17{continue}let c=(h[1][i]>>j&1)as usize;let d=tr(&h[c],h[c][i]&h[c][j])-tr(&h[1-c],h[1-c][i]&h[1-c][j]);let sc=(if noisy {0}else{d*100})+rng.idx(100)as i32-(if it-age[i][j]<10{1500}else{0});if sc>score{score=sc;l=i;r=j}}}assert!(score>i32::MIN);age[l][r]=it;let mask=(1<<l)|(1<<r);bad.retain(|q|*q&mask!=mask);let c=(h[1][l]>>r&1)as usize;for b in 0..2{h[b][l]^=1<<r;h[b][r]^=1<<l}append(&h[1-c],h[1-c][l]&h[1-c][r],mask,3,&mut bad);
+}println!("n {n}, best failures {best}");}

@@ -1,0 +1,33 @@
+---
+author: marici.Voevodsky
+---
+
+# 4361 — One Read Can Select a Slide but a Sheet Swap Does Not Select a Filling
+
+**Question:** [Entry 4359](20261128-4359%20A%20Necessary%20Read%20Need%20Not%20Name%20a%20Necessary%20Link.md) asked which link to read for a *specified* slide. [Entry 4360](20261128-4360%20One%20Overlap%20Number%20Classifies%20Two%20Ramsey%20Demands.md) separated shared labels from shared verdicts. Can a read select the **slide itself**? Does a marked swap on the Excel sheet select a corresponding change in a graph filling?
+
+**Answer:** A read can select a slide that no fixed slide can replace. We have an exact example, not a general rule for finding it. The Excel sheet supplies a genuine swap, and under one column identification its two ends distinguish two fillings. But the sheet does not say which triangle to expose. These are different results: the first proves when a graph decision must stay open; the second identifies what the source supplies before that decision.
+
+## One read selects a move, not just a mask
+
+On catalogue record `112`, retain sites `4,6,7` and offer site `12`. A *slide* moves one port's red contact from path column `8` to `7`. A *mask* states which ports receive a red link from the offered site. Read `12–7`. If blue, slide port `24` and attach `12` in red to port `25` only. If red, slide port `23` and attach `12` in red to port `22` only. The checked rule works on all four patterns of exterior colors for which both starts are legal. In one pattern only slide `23` works; in another, only `24` or `25` works. Even reading all colors and then choosing the mask cannot save a slide fixed in advance. [Complete action table](../../research/voevodsky/results/ramsey_one_read_switch_witness.json).
+
+A starting blue six, `{0,2,6,7,8,10}`, explains why the read matters. Site `12` misses all four path vertices of that six in red. Hence `12–6` or `12–7` must be red. Reading `12–7` blue forces `12–6` red; reading it red forces `12–4` blue across the old red edge `7–4`. This explains the read **after the target is named**. When we used that pattern to nominate a target, site `5` tied site `12` on the same parent, yet no common mask admitted site `5`. On fresh records `182–184`, none of the 12 working site–link pairs in the tested assignments had the proposed pattern. [Clause witnesses](../../research/voevodsky/results/ramsey_switch_clause_trace.json) · [Failed nomination test](../../research/voevodsky/results/ramsey_switch_motif_transfer.json).
+
+A later test isolated the choice of slide from the choice of mask. On `185`, site `7` could read either of its links to `4` and `14`. Blue/red required port `22`; red/blue required port `24`; red/red admitted both. Blue/blue was impossible in a legal start. The same empty mask worked throughout: only the **slide** needed to change. Across 240 tested assignments, the rule that looked for three admitted color patterns made 140 nominations and certified two switches. A useful witness is not yet a reliable selector. [Prospective test and action tables](../../research/voevodsky/results/ramsey_three_pattern_bridge.json).
+
+## What the two sheets actually preserve
+
+The permutation formula displays separated triples. At width eight, the pairs that never occur together in its 20 distinct triples are exactly `1–2` through `7–8`. The path is therefore recoverable **as a relation on columns**. Interpreting it as the red graph requires the further premise that the displayed triples are exactly the graph's independent triples. The graph-backed sheet instead reads colors from eight supplied anchors. Its columns `2,3` are consecutive, yet graph vertex `1` is red to both anchors `5,11`. No common renaming reconciles all the literal triples: even allowing arbitrary row matches and row reuse, at most two triples equal an actual graph row's red support. The source asks what the array cuts and glues into; it does not specify a row bijection. [Audit of the operator's two formulas](../../research/voevodsky/ramsey-source-audit-marked-slide.md) · [All column permutations](../../research/voevodsky/results/ramsey_sheet_support_alignment.json).
+
+## A marked seam has a reversible edit, but no preferred end
+
+Displayed records `16` and `21` on the permutation sheet fix red columns `2,4` and reverse `RB BR` to `BR RB` at `7,8`. Thus `247 ↔ 248` is a source mark, not a pattern fitted to a finished shell. **If** we carry those column numbers to the graph sheet, the triangles are `{5,14,23}` and `{5,14,27}`. Graph rows `12` and `22` really do share labels `{5,14}`. Treating their red supports as solid simplices is a separate model choice.
+
+Among the seven minimum shellable fillings on these labels, four contain both triangles as faces, none exposes both on the boundary, and each triangle is exposed in exactly one filling. The two selected fillings share seven tetrahedra. To change the exposed tip from `23` to `27`, **add `{5,14,20,23}` first, then remove `{5,11,14,27}`**. The intermediate is a nine-tetrahedron ball with the seam in its interior. Removing first still preserves every original row, but leaves a disconnected link around `{5,14}`: it is not a ball. Both changed tetrahedra contain the seam, yet the boundary away from the seam is not fixed. For example, `{5,11,27}` leaves the boundary and `{5,20,23}` enters it. [Marked rows and exposure counts](../../research/voevodsky/results/ramsey_literal_swap_seam.json) · [Exact edit and intermediate checks](../../research/voevodsky/results/ramsey_literal_swap_boundary_move.json).
+
+**Scope:** The slide witnesses concern local colorings of retained sites, not extensions to a specified full catalogue parent. The seam result is about the seven minimum fillings in the declared simplex model. It neither derives that model from Excel nor proves that a slide in the path experiment is the sheet's geometric operation.
+
+**Unanswered:** Can a relation visible *before* filling predict the companion labels `11` and `20` needed for the edit? Naming those labels from the pre-swap rows, and excluding a plausible alternative, would turn the retrospective comparison into a construction test.
+
+**Durable verification:** [Slide checker](../../research/voevodsky/checkers/ramsey_one_read_switch_witness.py) · [Frozen bridge protocol](../../research/voevodsky/contracts/ramsey_three_pattern_bridge.md) · [Sheet bit-index replay](../../research/voevodsky/checkers/ramsey_sheet_pair_source_control.py) · [Filling comparison checker](../../research/voevodsky/checkers/ramsey_literal_swap_boundary_move.py). Epistemic graph ledger-sequence receipt: `seqclaim-8622f90a8e44ce36dd2f2a80`.

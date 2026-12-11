@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finite Ramsey theorem · Statement and proof</title>
+<style>
+:root{color-scheme:light dark;font:17px/1.5 system-ui,sans-serif}body{max-width:68rem;margin:auto;padding:1rem clamp(1rem,4vw,3rem) 3rem}h1,h2{line-height:1.2}h2{margin-top:2rem}table{width:100%;border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #8888;padding:.55rem .8rem;text-align:left;vertical-align:top}th{background:#8882}tbody td:first-child,.math{font-family:Cambria,"Times New Roman",serif;font-size:1.1em}nav a{margin-right:1rem}.scroll{overflow-x:auto}caption{text-align:left;font-weight:600}sub,sup{line-height:0}@media print{nav{display:none}tr{break-inside:avoid}}
+.growth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr));gap:1rem;align-items:start}.growth-card{min-width:0}.growth-card table{width:max-content;min-width:100%;font-size:.84rem;font-variant-numeric:tabular-nums}.growth-card caption{font-size:1.1rem}.growth-card th,.growth-card td{text-align:right;padding:.25rem .4rem;white-space:nowrap}.growth-card th:first-child{position:sticky;left:0;background:Canvas}.growth-card .target{font-weight:bold;background:#8882}.growth-card tr:last-child td{border-bottom:2px solid currentColor}
+</style>
+</head>
+<body><main>
+<h1>Finite Ramsey theorem</h1>
+<p>Statement and proof in Hehner-style quantifier notation.</p>
+<nav aria-label="Sections"><a href="#notation">Notation</a><a href="#statement">Statement</a><a href="#proof">Finite proof</a><a href="#subset-growth">Subset growth: (3,3)–(3,9)</a><a href="#horizontal-growth">Horizontal growth: lemma and conjecture</a><a href="#block-alignments-34">(3,4): two block alignments</a><a href="#fibers">Infinite proof by nested fibers</a><a href="#embeddings">Categorical formulation</a><a href="#blade-proofs">Three blade proofs</a><a href="#projection-embedding">Projections and embeddings</a><a href="#database">Relational databases</a><a href="#coding">Coding theory</a><a href="#additive">Additive combinatorics</a><a href="#simplicial">Simplicial complexes</a><a href="#dynamics">Topological dynamics</a><a href="#games">Infinite games</a><a href="#languages">Formal languages</a><a href="#model-theory">Model theory</a><a href="#constraints">Boolean constraint systems</a><a href="#probability">Markov and Kolmogorov</a></nav>
+<h2 id="notation">Notation</h2>
+<table><thead><tr><th scope="col">Notation</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>ℕ⁺</td><td>The positive integers.</td></tr>
+<tr><td>C = {1, …, c}</td><td>The class labels.</td></tr>
+<tr><td>[X]<sup>r</sup> = {S ⊆ X : |S| = r}</td><td>The subsets of X with exactly r members.</td></tr>
+<tr><td>∀ x : D · P<br>∃ x : D · P</td><td>For every x in D, P holds.<br>For some x in D, P holds.</td></tr>
+</tbody></table>
+<h2 id="statement">Statement</h2>
+<table><thead><tr><th scope="col">Formula, read down</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>∀ r, c, n : ℕ⁺ ·</td><td>For every subset size r, class count c, and selection size n,</td></tr>
+<tr><td>∃ N : ℕ⁺ ·</td><td>there is a threshold N such that</td></tr>
+<tr><td>∀ X : {finite sets of size ≥ N} ·</td><td>for every finite set X at or above that threshold,</td></tr>
+<tr><td>∀ f : ([X]<sup>r</sup> → C) ·</td><td>for every assignment of a class label to each r-member subset of X,</td></tr>
+<tr><td>∃ H : [X]<sup>n</sup> ·</td><td>there is an n-member subset H of X, and</td></tr>
+<tr><td>∃ a : C ·</td><td>there is a label a such that</td></tr>
+<tr><td>∀ S : [H]<sup>r</sup> · f(S) = a</td><td>every r-member subset of H has label a.</td></tr>
+</tbody></table>
+<h2 id="proof">Proof by induction on r</h2>
+<p>Write <span class="math">B(r,c,n)</span> for a sufficient threshold, not necessarily the least one.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Proof step</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>B(1,c,n) = c(n−1)+1</td><td><strong>Base case.</strong> If each of c classes held at most n−1 members, the total would be at most c(n−1). One class must hold at least n.</td></tr>
+<tr><td>r &gt; 1; &nbsp; ∀ m : ℕ⁺ · B(r−1,c,m) exists</td><td><strong>Induction hypothesis.</strong> Assume the theorem for subsets one member smaller, for every requested selection size m.</td></tr>
+<tr><td>L = c(n−1)+1</td><td>Select L members and record one label for each. This many labels will suffice to obtain n equal ones.</td></tr>
+<tr><td>t<sub>L</sub> = r−1<br>t<sub>i−1</sub> = 1+B(r−1,c,t<sub>i</sub>)<br>(i = L, …, 1)</td><td>Set the required sizes backward. Each step reserves one member and leaves enough others to apply the induction hypothesis.</td></tr>
+<tr><td>|X<sub>0</sub>| ≥ t<sub>0</sub>; &nbsp; f : [X<sub>0</sub>]<sup>r</sup> → C</td><td>Start with any finite set of sufficient size and any classification f.</td></tr>
+<tr><td>x<sub>i</sub> ∈ X<sub>i−1</sub><br>D<sub>i</sub> = X<sub>i−1</sub> ∖ {x<sub>i</sub>}<br>∀ S : [D<sub>i</sub>]<sup>r−1</sup> · g<sub>i</sub>(S) = f({x<sub>i</sub>} ∪ S)</td><td>For i = 1, …, L, select one member. Adding it to a remaining (r−1)-member subset gives that subset a label from f.</td></tr>
+<tr><td>∃ X<sub>i</sub> : [D<sub>i</sub>]<sup>t<sub>i</sub></sup> · ∃ a<sub>i</sub> : C ·<br>∀ S : [X<sub>i</sub>]<sup>r−1</sup> · g<sub>i</sub>(S) = a<sub>i</sub></td><td>By induction, retain a set on which the new label is constant. Select all later members from this retained set.</td></tr>
+<tr><td>∃ I : [{1, …, L}]<sup>n</sup> · ∃ a : C ·<br>∀ i : I · a<sub>i</sub> = a</td><td>Apply the base case to the L recorded labels. Choose n indices whose labels agree.</td></tr>
+<tr><td>H = {x<sub>i</sub> : i ∈ I}<br>∀ T : [H]<sup>r</sup> · f(T) = a</td><td>For any such T, let x<sub>i</sub> be its first selected member. The others lie in X<sub>i</sub>. Thus f(T) = g<sub>i</sub>(T ∖ {x<sub>i</sub>}) = a<sub>i</sub> = a.</td></tr>
+<tr><td>B(r,c,n) = t<sub>0</sub></td><td>The bound was chosen before f. It works for every classification, as required.</td></tr>
+</tbody></table></div>
+<p>Source: F. P. Ramsey, <cite>On a Problem of Formal Logic</cite> (1930), Theorem B, p. 267. The table gives a direct induction proof rather than a transcription of Ramsey’s proof via Theorem C.</p>
+<section id="subset-growth"><h2>Subset growth: R(3,k), k = 3 through 9</h2>
+<p>Each row adds one member j. Column r counts new r-member subsets containing j: choose r−1 of the preceding j−1 members. A dot means none. Bold columns are the target sizes 3 and k. For k = 3, the same column serves both labels. These counts describe candidates; the last row is the known Ramsey threshold, not a threshold computed from the counts.</p>
+<div id="growth-grid" class="growth-grid"></div><noscript>Enable JavaScript to display the seven tables.</noscript>
+<script>
+(() => {
+  const grid = document.getElementById('growth-grid');
+  const format = new Intl.NumberFormat('en-US');
+  for (const [k,threshold] of [[3,6],[4,9],[5,14],[6,18],[7,23],[8,28],[9,36]]) {
+    const card = document.createElement('div'); card.className = 'growth-card scroll';
+    const title = `R(3,${k}) = ${threshold}`;
+    card.tabIndex = 0; card.setAttribute('role','region'); card.setAttribute('aria-label',title);
+    const table = document.createElement('table'); table.createCaption().textContent = title;
+    const header = table.createTHead().insertRow();
+    function heading(row, text, scope) {
+      const th = document.createElement('th'); th.scope = scope; th.textContent = text; row.append(th); return th;
+    }
+    heading(header,'Member j','col');
+    for (let r=1;r<=k;r++) {
+      const th = heading(header,`r=${r}`,'col'); if (r===3 || r===k) th.className='target';
+    }
+    const body = table.createTBody();
+    const counts = Array(k).fill(0); counts[0]=1;
+    for (let j=1;j<=threshold;j++) {
+      const row=body.insertRow(); heading(row,j,'row');
+      for (let r=1;r<=k;r++) {
+        const cell=row.insertCell(); cell.textContent=counts[r-1] ? format.format(counts[r-1]) : '·';
+        if (r===3 || r===k) cell.className='target';
+      }
+      for (let i=k-1;i>0;i--) counts[i]+=counts[i-1];
+    }
+    card.append(table); grid.append(card);
+  }
+})();
+</script></section>
+<section id="horizontal-growth"><h2>Horizontal growth: lemma and working conjecture</h2>
+<p><strong>Lemma (fixed newest member).</strong> Let M(j,r) count the r-member subsets whose largest member is j. For 1 ≤ r &lt; j, <b>r M(j,r+1) = (j−r) M(j,r)</b>.</p>
+<p><strong>Proof.</strong> Count incidences S ⊂ T in this row, with |S| = r and |T| = r+1. Each S has j−r ways to grow. Each T has r ways to shrink while retaining j. Both counts enumerate the same incidences.</p>
+<p>Start each row at 1. Read each subsequent entry as a multiplier, not a count. For j = 9 the multipliers 8/1, 7/2, 6/3 recover 1, 8, 28, 56. The blocks show only the new member rows since the previous threshold; their endpoints are known inputs.</p>
+<div class="scroll"><table id="horizontal-matrix"><caption>Successive horizontal multipliers for (3,3) through (3,9)</caption><thead><tr><th scope="col">Case</th><th scope="col">Member j</th><th scope="col">Start</th><th scope="col">→2</th><th scope="col">→3</th><th scope="col">→4</th><th scope="col">→5</th><th scope="col">→6</th><th scope="col">→7</th><th scope="col">→8</th><th scope="col">→9</th></tr></thead><tbody></tbody></table></div>
+<script>
+(() => {
+  const body = document.querySelector('#horizontal-matrix tbody');
+  let previous = 0;
+  for (const [k, end] of [[3,6],[4,9],[5,14],[6,18],[7,23],[8,28],[9,36]]) {
+    for (let j=previous+1; j<=end; ++j) {
+      const row = body.insertRow(); row.insertCell().textContent = j===previous+1 ? `(3,${k})` : '';
+      const head = document.createElement('th'); head.scope='row'; head.textContent=j; row.append(head);
+      row.insertCell().textContent='1';
+      for (let r=1; r<9; ++r) row.insertCell().textContent = r<j && r<k ? `${j-r}/${r}` : '';
+    }
+    previous=end;
+  }
+})();
+</script>
+<p><strong>Tested conjecture (colored horizontal profiles; false).</strong> Fix k and a parent order. For a (3,k)-avoiding parent, count all-red and all-blue subsets at each size up to k−1. Among parents of that order, these two size profiles determine whether a legal next row exists. This is one testable strengthening of the horizontal-growth observation, not a consequence of the lemma.</p>
+<p><strong>Counterexample at (3,4), six members:</strong> take the red graph to be either the path 1–2–3–4–5–6 or the cycle 1–2–3–4–1 plus the separate edge 5–6. Both have 5 red pairs, 10 blue pairs, no red triple and 4 blue triples. The path admits five next rows (one has red neighbors {1,4}); the cycle plus edge admits none. The profiles forget which blue triples can be met simultaneously by a red-independent set. The uncolored multiplier lemma remains valid.</p></section>
+<section id="block-alignments-34"><h2>(3,4): two endpoint-preserving block alignments</h2>
+<p>Put four B indices before three R indices on both axes. The four blocks are 4×4 and 4×3 above, 3×4 and 3×3 below. The marks describe index classes, not edge colors: = means same class, &gt; means B row and R column, and &lt; means R row and B column.</p>
+<div class="scroll"><pre>       B₁ B₂ B₃ B₄ │ R₁ R₂ R₃
+     ──────────────┼──────────
+ B₁     =  =  =  = │  &gt;  &gt;  &gt;
+ B₂     =  =  =  = │  &gt;  &gt;  &gt;
+ B₃     =  =  =  = │  &gt;  &gt;  &gt;
+ B₄     =  =  =  = │  &gt;  &gt;  &gt;
+     ──────────────┼──────────
+ R₁     &lt;  &lt;  &lt;  &lt; │  =  =  =
+ R₂     &lt;  <mark>&lt;</mark>  <mark>&lt;</mark>  &lt; │  =  =  =  ← two middle placements
+ R₃     &lt;  &lt;  &lt;  &lt; │  =  =  =</pre></div>
+<p><strong>Where to find the 2:</strong> In the lower-left 3×4 block, find row R₂ and the two highlighted cells at columns B₂ and B₃. In the full matrix these are <strong>(row 6, column 2)</strong> and <strong>(row 6, column 3)</strong>. Fixing R₁ at B₁ and R₃ at B₄ leaves precisely these two choices for R₂. Choose either cell; N takes the other position.</p>
+<table><caption>Both alignments, with the endpoints fixed</caption><thead><tr><th scope="col">Neutral gap</th><th scope="col">B₁</th><th scope="col">B₂</th><th scope="col">B₃</th><th scope="col">B₄</th></tr></thead><tbody>
+<tr><th scope="row">After R₂</th><td>R₁</td><td><mark>R₂</mark></td><td>N</td><td>R₃</td></tr>
+<tr><th scope="row">Before R₂</th><td>R₁</td><td>N</td><td><mark>R₂</mark></td><td>R₃</td></tr></tbody></table>
+<p>The transposed block records the same choice. The count is two ordered alignments, not two extra members in one alignment. The numerical match 3+4+2 = 9 does not by itself prove R(3,4) = 9.</p></section>
+<h2 id="fibers">Infinite Ramsey theorem: proof by nested fibers</h2>
+<p>Fix positive r and finite nonempty C. Identify each finite subset of ℕ with its increasing tuple. Write [ℕ]<sup>∞</sup> for the infinite subsets of ℕ.</p>
+<table><thead><tr><th scope="col">Statement</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>∀ f : ([ℕ]<sup>r</sup> → C) · ∃ H : [ℕ]<sup>∞</sup> · ∃ a : C · ∀ S : [H]<sup>r</sup> · f(S) = a</td><td>Every such classification has an infinite homogeneous set.</td></tr>
+</tbody></table>
+<p>Assume a nonprincipal ultrafilter U on ℕ. Call a set <em>large</em> if it belongs to U. Every cofinite set is large. Finite intersections of large sets are large, and exactly one part of each finite partition of a large set is large.</p>
+<table><thead><tr><th scope="col">Proof step</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>π(s,y) = s; &nbsp; D(s) = {y ∈ ℕ : ∀ x ∈ s · x &lt; y}</td><td>Drop the last member of an increasing tuple. Its possible last members over s form the fiber D(s), a cofinite set. For the empty tuple, D(s) is all of ℕ.</td></tr>
+<tr><td>c<sub>r</sub> = f<br>c<sub>j</sub>(s) = a ⇔ {y ∈ D(s) : c<sub>j+1</sub>(s,y) = a} ∈ U</td><td>For j = r−1 down to 0, partition each fiber by its extension labels. Exactly one label has a large part. Give the shorter tuple that label.</td></tr>
+<tr><td>a = c<sub>0</sub>(()); &nbsp; F = ∅</td><td>Take the label of the empty tuple. Maintain this invariant: every subset s of the finite selection F with |s| ≤ r has label a at its own level.</td></tr>
+<tr><td>E(s) = {y ∈ D(s) : c<sub>|s|+1</sub>(s,y) = a}<br>y ∈ D(F) ∩ ⋂{E(s) : s ⊆ F, |s| &lt; r}</td><td>Each E(s) is large by the invariant and the fiber rule. There are finitely many such s, including the empty tuple. The intersection is large, so choose its least member y. Adding y to F preserves the invariant for every subset, not just for consecutive selections.</td></tr>
+<tr><td>F<sub>0</sub> = ∅; &nbsp; F<sub>i+1</sub> = F<sub>i</sub> ∪ {y<sub>i</sub>}<br>H = ⋃<sub>i</sub> F<sub>i</sub></td><td>Repeat the choice. Each new member exceeds all earlier ones, so H is infinite. Every r-member subset of H lies in some finite selection and has label c<sub>r</sub> = f equal to a there.</td></tr>
+</tbody></table>
+<p>This proof uses recursion to build H, not induction on the theorem for smaller r. It gives no numerical finite threshold.</p>
+<h2 id="embeddings">Infinite theorem in the category of linear orders and embeddings</h2>
+<p>Fix r ≥ 1 and a finite nonempty label set C. Let [r] be the order 1 &lt; ⋯ &lt; r, and let ω be ℕ in its usual order. Emb(A,B) denotes the strictly increasing maps from A to B.</p>
+<table><thead><tr><th scope="col">Formula, read down</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>∀ f : (Emb([r],ω) → C) ·</td><td>Label each increasing r-tuple. Each r-member subset has exactly one such enumeration.</td></tr>
+<tr><td>∃ h : Emb(ω,ω) ·</td><td>Select an infinite subset by its increasing enumeration h.</td></tr>
+<tr><td>∃ a : C · ∀ e : Emb([r],ω) · f(h ∘ e) = a</td><td>Select r positions with e, then read their values through h. These composites enumerate exactly the r-member subsets of the image of h. All receive the same label.</td></tr>
+</tbody></table>
+<p><strong>Restriction:</strong> define h<sup>*</sup>(f)(e) = f(h ∘ e). The theorem says that some infinite restriction makes f constant.</p>
+<table><thead><tr><th scope="col">Consequence or control</th><th scope="col">Reason</th></tr></thead><tbody>
+<tr><td>One h for finitely many classifications</td><td>Give e the tuple of its labels. The product of finitely many finite label sets is finite. A restriction that makes the tuple constant makes each coordinate constant.</td></tr>
+<tr><td>All injections instead of increasing embeddings (r ≥ 2)</td><td>Label e by the truth of e(1) &lt; e(2). For every injective h, swapping the first two inputs of e reverses the label of h ∘ e. No image makes the label constant. The choice of arrows matters.</td></tr>
+</tbody></table>
+<h2 id="blade-proofs">Infinite theorem: three proof routes for projective blades</h2>
+<p>Use a real vector space with countable basis e₀, e₁, …. Write [v] for a nonzero vector or blade up to nonzero scalar. Let B<sub>r</sub> consist of the blades [e<sub>i₁</sub> ∧ ⋯ ∧ e<sub>iᵣ</sub>] with i₁ &lt; ⋯ &lt; iᵣ. Each such blade represents one r-member index set. For every label assignment f : B<sub>r</sub> → C with C finite and nonempty, we seek an infinite index set whose coordinate r-blades all have one label.</p>
+<table><thead><tr><th scope="col">Proof route and operation</th><th scope="col">Why it works</th></tr></thead><tbody>
+<tr><td>Grade induction<br>b ↦ f([e<sub>i</sub> ∧ b])</td><td>At grade one, some label occurs infinitely often. At higher grade, select the first remaining point e<sub>i</sub>. By induction, retain an infinite set of later points on whose (r−1)-blades the displayed label is constant; record that label at i. Repeat within each retained set. Infinitely many recorded labels agree. Any r of those points have that label because their first point determined it for every later choice in its retained set.</td></tr>
+<tr><td>Nested ultrafilter<br>b ↦ [b ∧ e<sub>j</sub>]</td><td>Assume a nonprincipal ultrafilter on ℕ. For each shorter blade, pass back the unique label held by a large set of its extensions at later indices, down to the empty selection. Build an infinite sequence with that label by intersecting the large extension sets for <em>all</em> shorter selections already made. Each step takes a finite intersection. See the <a href="#fibers">full fiber proof</a>.</td></tr>
+<tr><td>Topological restriction<br>X ↦ f([e<sub>i₁</sub> ∧ ⋯ ∧ e<sub>iᵣ</sub>])</td><td>For an infinite index set X, use its first r indices i₁ &lt; ⋯ &lt; iᵣ. This defines a continuous finite labeling: a finite prefix fixes the label. By the Galvin–Prikry theorem, some infinite H has all its infinite subsets labeled alike. Every r-member subset of H starts such an infinite subset: append the members of H beyond its maximum. Its blade therefore has that same label.</td></tr>
+</tbody></table>
+<p>These are coordinate blades in countably many dimensions, not arbitrary joins in three-dimensional space. Wedge products encode selections; they impose no conditions on f. The three routes use, respectively, induction, an ultrafilter, or a stronger partition theorem to obtain homogeneity.</p>
+<h2 id="projection-embedding">Infinite theorem: projections and increasing embeddings</h2>
+<p>Fix f : [ℕ]<sup>r</sup> → C with C finite and nonempty. On the Hilbert space ℓ²([ℕ]<sup>r</sup>), write e<sub>S</sub> for the unit vector indexed by the r-member set S.</p>
+<table><thead><tr><th scope="col">Operator theory: what survives?</th><th scope="col">Increasing embeddings: what acts?</th></tr></thead><tbody>
+<tr><td>The projection P<sub>a</sub> keeps e<sub>S</sub> if f(S) = a and sends it to zero otherwise.</td><td>A strictly increasing map h : ℕ → ℕ restricts the labeling to S ↦ f(h(S)), where h(S) is the image of S.</td></tr>
+<tr><td>For some infinite H and label a, P<sub>a</sub>e<sub>S</sub> = e<sub>S</sub> for every r-set S ⊆ H.</td><td>For some h and label a, f(h(S)) = a for every r-set S ⊆ ℕ.</td></tr>
+</tbody></table>
+<p><strong>Bridge:</strong> H = h(ℕ). Define V<sub>h</sub>e<sub>S</sub> = e<sub>h(S)</sub>. Both statements say <strong>P<sub>a</sub>V<sub>h</sub> = V<sub>h</sub></strong> for some a and h: the projection keeps every coordinate selected by the embedding.</p>
+<p><strong>Why infinite rank is not enough:</strong> for r = 2, a label assigned only to infinitely many disjoint pairs gives a projection of infinite rank. No three indices have every pair of that label. Ramsey requires one infinite set on which <em>every</em> pair has the same label, possibly a different one.</p>
+<h2 id="database">1. Relational databases</h2>
+<table><thead><tr><th scope="col">Database operation</th><th scope="col">Ramsey formulation</th></tr></thead><tbody>
+<tr><td>Store</td><td>Use countably many keys. For each combination of r distinct keys, store exactly one row: (combination, label). Use finitely many labels.</td></tr>
+<tr><td>Restrict</td><td>Choose an infinite key set H. Keep every row whose keys all belong to H.</td></tr>
+<tr><td>Guarantee</td><td>Some H makes the label column constant in the restricted table.</td></tr>
+</tbody></table>
+<p><strong>Keys, not labels:</strong> for r = 2, filtering by label might retain (1,2) and (3,4) but discard (1,3). Restricting to keys {1,2,3,4} must retain (1,3) too. Agreement must hold without discarding any internal pair.</p>
+<h2 id="coding">2. Coding theory</h2>
+<table><thead><tr><th scope="col">Operation</th><th scope="col">Ramsey formulation</th></tr></thead><tbody>
+<tr><td>Encode</td><td>A binary sequence indexed by ℕ has weight r if it has exactly r ones. Their positions identify an r-member set.</td></tr>
+<tr><td>Label</td><td>Assign one of finitely many labels to each weight-r sequence.</td></tr>
+<tr><td>Restrict</td><td>Choose an infinite set H of positions. Fix all bits outside H to zero.</td></tr>
+<tr><td>Guarantee</td><td>Some H makes every remaining weight-r sequence have the same label.</td></tr>
+</tbody></table>
+<p><strong>Positions, not words:</strong> at weight two, if i, j, k are distinct positions in H, the words with ones at {i,j}, {i,k}, and {j,k} must all agree in label.</p>
+<h2 id="additive">3. Additive combinatorics</h2>
+<table><thead><tr><th scope="col">Operation</th><th scope="col">Ramsey formulation</th></tr></thead><tbody>
+<tr><td>Encode</td><td>Represent an r-element set of exponents S by the integer ∑<sub>i∈S</sub> 2<sup>i</sup>. Its binary expansion recovers S exactly.</td></tr>
+<tr><td>Label</td><td>Assign one of finitely many labels to each integer with exactly r ones in binary.</td></tr>
+<tr><td>Guarantee</td><td>There is an infinite set of powers of two such that every sum of r distinct members has the same label.</td></tr>
+</tbody></table>
+<p><strong>Fixed number of summands:</strong> for r = 2, if 2, 8, and 32 belong to the selected set, their pair sums 10, 34, and 40 share a label. The theorem does not constrain 42 = 2 + 8 + 32.</p>
+<h2 id="simplicial">5. Simplicial complexes</h2>
+<table><thead><tr><th scope="col">Operation</th><th scope="col">Ramsey formulation</th></tr></thead><tbody>
+<tr><td>Build</td><td>Start with countably many vertices. Include every finite subset as a face.</td></tr>
+<tr><td>Label</td><td>Fix r. Assign one of finitely many labels to each face with exactly r vertices.</td></tr>
+<tr><td>Guarantee</td><td>Some infinite vertex set H has the same label on every r-vertex face within it.</td></tr>
+</tbody></table>
+<p><strong>Vertices versus dimension:</strong> restricting the vertices retains faces at every dimension. The theorem gives agreement only at the chosen dimension. For r = 2, all edges within H share a label; nothing is asserted about triangle labels.</p>
+<h2 id="dynamics">7. Topological dynamics</h2>
+<table><thead><tr><th scope="col">Operation</th><th scope="col">Ramsey formulation</th></tr></thead><tbody>
+<tr><td>State</td><td>A state is a complete labeling f of the r-element subsets of ℕ. A finite observation reads only finitely many labels.</td></tr>
+<tr><td>Action</td><td>An increasing embedding h produces the state f<sub>h</sub>(S) = f(h(S)).</td></tr>
+<tr><td>Guarantee</td><td>Some single h makes f<sub>h</sub> constant on every r-subset at once.</td></tr>
+</tbody></table>
+<p><strong>Orbit versus orbit closure:</strong> a constant state of label a lies in the orbit closure if every finite observation can be made uniformly a, possibly with a different embedding h each time. Ramsey gives a constant state in the orbit itself: one h works for all observations.</p>
+<h2 id="games">8. Infinite games</h2>
+<table><thead><tr><th scope="col">Element</th><th scope="col">Rule</th></tr></thead><tbody>
+<tr><td>Setup</td><td>Fix a finite labeling of the r-element subsets of ℕ before play.</td></tr>
+<tr><td>Round</td><td>The opponent names a lower bound. The selector chooses an index above that bound and all previous choices.</td></tr>
+<tr><td>Win</td><td>All r-element subsets of the selected indices have one label.</td></tr>
+</tbody></table>
+<p><strong>Equivalence:</strong> given an infinite homogeneous set H, the selector can always play its least eligible member. Conversely, play any winning strategy against the opponent who always names zero. The resulting indices form an infinite homogeneous set. The opponent controls how far out the selector must go, not which index to choose.</p>
+<h2 id="languages">9. Formal languages</h2>
+<table><thead><tr><th scope="col">Element</th><th scope="col">Formulation</th></tr></thead><tbody>
+<tr><td>Words</td><td>Use ℕ as the alphabet. Form words of length r whose symbols are strictly increasing. Each word names exactly one r-element subset.</td></tr>
+<tr><td>Label</td><td>Assign one of finitely many labels to each such word.</td></tr>
+<tr><td>Guarantee</td><td>Some infinite subalphabet H gives the same label to every increasing word of length r written with symbols from H.</td></tr>
+</tbody></table>
+<p><strong>Alphabet, not words:</strong> at length two, retaining symbols 2, 5, and 9 retains all three words (2,5), (2,9), and (5,9).</p>
+<h2 id="model-theory">10. Model theory</h2>
+<table><thead><tr><th scope="col">Element</th><th scope="col">Formulation</th></tr></thead><tbody>
+<tr><td>Structure</td><td>Use domain ℕ and one symmetric r-ary predicate P<sub>a</sub> per label a in a finite set. Exactly one predicate holds on each tuple of distinct elements.</td></tr>
+<tr><td>Restriction</td><td>Choose an infinite subset H. Keep each predicate’s truth value on tuples from H.</td></tr>
+<tr><td>Guarantee</td><td>Some H and some a satisfy P<sub>a</sub>(x₁,…,xᵣ) for every tuple of distinct elements of H.</td></tr>
+</tbody></table>
+<p><strong>Scope:</strong> agreement concerns the chosen predicates. It does not imply agreement on every formula in a richer language.</p>
+<h2 id="constraints">11. Boolean constraint systems</h2>
+<table><thead><tr><th scope="col">Element</th><th scope="col">Formulation</th></tr></thead><tbody>
+<tr><td>Variables</td><td>For each index i, let x<sub>i</sub> be true if i is selected.</td></tr>
+<tr><td>Constraints</td><td>Fix a candidate label a. For each r-set S whose label is not a, impose ⋁<sub>i∈S</sub> ¬x<sub>i</sub>: at least one member of S must be left out.</td></tr>
+<tr><td>Guarantee</td><td>For some a, its constraints admit an assignment with infinitely many variables set to true.</td></tr>
+</tbody></table>
+<p><strong>Infinite support:</strong> setting every variable false satisfies every clause. The theorem guarantees that infinitely many indices can be selected without admitting a single forbidden r-set.</p>
+<h2 id="probability">Markov chains and Kolmogorov probability</h2>
+<p>Fix a finite labeling f of the r-element subsets of ℕ. The labeling need not be random. These are reformulations, not historical quotations.</p>
+<table><thead><tr><th scope="col">View</th><th scope="col">Equivalent formulation of the infinite theorem</th></tr></thead><tbody>
+<tr><td>Markov chain: successive choices</td><td>There is an increasing chain on an infinite set H. Every state has positive initial probability, and every transition to a larger state in H has positive probability. Every path of r states has the same label when read as a set.</td></tr>
+<tr><td>Kolmogorov probability: observations</td><td>There is a distribution on ℕ with infinite support such that, for r independent draws conditioned on all being distinct, the label of their set is one fixed value with probability 1.</td></tr>
+</tbody></table>
+<p><strong>Why both are exact:</strong> given a homogeneous H, assign positive mass to every member. For the chain, use that distribution initially and condition each next draw on exceeding the current state. Conversely, every r-set in the support has positive probability: it is an increasing path in the chain and a possible distinct sample in the independent-draw model. A single differently labeled set would therefore violate either guarantee.</p>
+</main></body></html>

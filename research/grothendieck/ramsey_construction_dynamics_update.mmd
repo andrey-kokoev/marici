@@ -1,0 +1,27 @@
+flowchart TB
+  S["Smaller legal carriers<br/>Keep named contacts and independent sets"]
+  S --> J["General boundary: count legal root joins<br/>First positive deficit gives the exact order"]
+  S --> T["Triangle-free boundary: M(K) = 2K + E(K)<br/>Two matched shores; the exterior sets the gain"]
+  S --> W["Population: attach a label on a legal support<br/>Count each child with its multiplicity"]
+  W --> P["OPEN · Find a smaller state that preserves child weights"]
+  T --> L["Construct lower bounds<br/>Exterior gain ≥ 1; legal edit or separated marks ⇒ gain ≥ 2"]
+  T --> R["NEW · Test a proposed order at every root<br/>Degree shortfall + predecessor shortfall = same deficit"]
+  R --> D["NEW · After a tight step, K ≥ 9<br/>Overlap restriction excludes next deficits 0 and 1"]
+  D --> H["NEW · Deficit 2, regular branch, shortfall D = 4<br/>Fix the old nonneighbor carrier H at one root"]
+  H --> B["NEW · Decode candidate arms on H<br/>Each arm contacts a maximum independent K-set"]
+  B --> F["NEW · Named shortfall fixes the degree budget<br/>The same selected blocks must satisfy all miss bounds"]
+  B --> C["NEW · Clean blocks meet pairwise in two labels<br/>Their contrasts constrain the spectrum of H"]
+  C --> V["NEW · Restrict at a replication-three label v<br/>Its old nonneighbors already have maximum order at K−1"]
+  V --> X["LATEST · Replace a trace without losing order<br/>For K ≥ 13, a second arm has degree K−5 at allowance K−1"]
+  X --> Y["LATEST · Earlier root loss must be ≥ 4<br/>A smaller loss excludes this regular D = 4 branch"]
+  F --> O["OPEN · Obtain a sharp bound across all bases<br/>and construct a carrier attaining it"]
+  Y --> O
+  L --> O
+  classDef known fill:#ecf1f5,stroke:#587081,color:#152e40;
+  classDef added fill:#e1f6f1,stroke:#147660,color:#0d453a,stroke-width:2px;
+  classDef latest fill:#155947,stroke:#093c30,color:#ffffff,stroke-width:3px;
+  classDef gap fill:#fff1d1,stroke:#986a12,color:#604207;
+  class S,J,T,W,L known;
+  class R,D,H,B,F,C,V added;
+  class X,Y latest;
+  class O,P gap;

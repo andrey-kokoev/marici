@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramsey construction components</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#171717;color:#d8d4cc;font:18px/1.5 Georgia,'Times New Roman',serif}
+main{max-width:1000px;margin:0 auto;padding:28px 24px 60px}
+h1{font-size:28px;font-weight:normal;line-height:1.2;margin:0 0 24px}
+a{color:#a8bdd0;text-decoration:underline;text-underline-offset:2px}
+p{max-width:80ch;margin:12px 0}
+.muted{color:#aaa69f;font-size:16px}
+nav{display:flex;gap:20px;margin:22px 0;font:14px/1.4 monospace}
+button{font:inherit;color:#d8d4cc;background:none;border:0;border-bottom:1px solid #777;padding:2px 0;cursor:pointer}
+button:hover{border-bottom-color:#d8d4cc}
+button:focus-visible,summary:focus-visible{outline:2px solid #a8bdd0;outline-offset:3px}
+details{margin:14px 0}
+summary{cursor:pointer;padding:2px 0;font-weight:bold}
+summary::marker{font-size:12px}
+.branch{margin-left:6px;padding:1px 0 1px 18px;border-left:1px solid #555}
+.content{padding:0 0 0 4px}
+.badge{font:12px/1.5 monospace;font-weight:normal;color:#aaa69f;margin-left:8px;display:inline}
+.badge::before{content:'['}.badge::after{content:']'}
+.formula{font-family:'Cambria Math',Georgia,serif;font-size:19px;margin:16px 0;padding:0 0 0 12px;overflow-wrap:anywhere}
+li{margin:6px 0}
+footer{border-top:1px solid #999;margin-top:32px;padding-top:12px;font-size:16px}
+@media(max-width:600px){main{padding:20px 12px}body{font-size:17px}.branch{margin-left:2px;padding-left:12px}.badge{display:block;margin-left:0}h1{font-size:25px}}
+@media print{:root{color-scheme:light}body{background:white;color:black}.muted,.badge{color:#444}nav{display:none}main{max-width:none;padding:0}a{color:inherit}.branch{border-color:#999}}
+</style>
+</head>
+<body><main>
+<h1>Ramsey construction components</h1>
+<p><strong>Objective:</strong> Determine exact Ramsey thresholds from predecessor data: construct a legal graph at order N and exclude every legal graph at order N+1 at the same allowance.</p>
+<p class="muted"><strong>Closed constructive formulation:</strong> predecessor data decide feasibility; a positive verdict supplies contacts; a negative verdict excludes every assignment within the stated scope. “Proved sufficient” does not mean that failure excludes a join.</p>
+<nav aria-label="Tree controls"><button type="button" id="expand">Expand all</button><button type="button" id="collapse">Collapse all</button></nav>
+<details open id="objective"><summary>Exact Ramsey threshold from predecessors <span class="badge open">OPEN</span></summary><div class="branch">
+<p>No general closed constructive formulation has been established here. Family results below do not close this objective.</p><p class="muted"><strong>Status convention:</strong> “proved” and “refuted” apply to the stated mathematical claim. “Family criterion” decides both yes and no only in its stated domain. “Sufficient only” gives a construction when its hypothesis holds, not an exclusion when it fails. Open parent objectives do not inherit closure from children. Branches overlap; they are not a complete or disjoint partition of all cores.</p>
+<details open><summary>Compulsory matched base at maximum order <span class="badge proved">STRUCTURAL THEOREM PROVED</span></summary><div class="branch">
+<p><strong>Scope:</strong> maximum-order triangle-free graphs at allowance K, not arbitrary root cores. Every such graph contains two disjoint independent K-sets. Their induced bipartite graph H has a perfect matching. All other vertices form the exterior.</p>
+<p>At maximum order, every independent support misses an independent K-set; otherwise one more vertex could be attached legally. Taking first the empty support and then a maximum independent set gives the two shores. König’s theorem supplies the matching.</p>
+<p><a href="../../src/ledger/20261202-4418%20Extremal%20Triangle-Free%20Ramsey%20Carriers%20Have%20Two%20Matched%20Shores.md">Source: ledger 4418</a>.</p>
+<details open><summary>M_K = 2K + E_K <span class="badge proved">EXACT REDUCTION PROVED</span></summary><div class="branch"><p>E_K is the maximum number of exterior vertices compatible with any such base at allowance K. This identity covers the optimum; it does not presume that a chosen predecessor embeds in a chosen successor.</p>
+<details><summary>Residual matching determines legality of a specified exterior <span class="badge proved">EXACT CRITERION PROVED</span></summary><div class="content"><p>For each independent exterior set J, delete its contacts from H, leaving H_J. Once triangle avoidance holds, legality is exactly:</p><div class="formula">|J| + |V(H_J)| − ν(H_J) ≤ K for every independent J.</div><p>ν is maximum matching size. Contacts must be the same for all J; matching witnesses may differ. This decides a specified attachment, not the maximum exterior size.</p></div></details>
+<details><summary>Predecessor growth gives E_(K+1) ≥ E_K + 1 <span class="badge proved">LOWER BOUND PROVED</span></summary><div class="content"><p>The matched-edge extension adds three vertices while raising allowance by at most one. Two new vertices enlarge the shores, leaving one additional exterior vertex. A second construction gives E_(K+1) ≥ E_K + 2 if two nonadjacent old marks never occur together in an independent K-set. Neither construction supplies an upper bound.</p></div></details>
+<details open id="maximum-exterior"><summary>Predict E_K and construct an attaining exterior <span class="badge open">OPEN</span></summary><div class="content"><p>Needed: a predecessor-defined rule for the maximum compatible exterior and an obstruction to every larger exterior over all bases. The exact residual test and lower-bound extensions do not yet give this rule.</p></div></details>
+</div></details></div></details>
+<details open><summary>Rooted construction interface <span class="badge open">GENERAL STRUCTURAL COMPRESSION OPEN</span></summary><div class="branch">
+<p><strong>Scope:</strong> every triangle-free candidate. A root partitions it into independent arms and a nonneighbor core. Unlike the compulsory extremal base, this core need not be bipartite. An exact compositional state already exists; a generally small, structural threshold rule remains open.</p>
+<details open><summary>Matchable-set state preserves named arm continuations <span class="badge proved">UPDATE AND ACCEPTANCE PROVED</span></summary><div class="branch">
+<p>Fix a named core H with α(H) ≤ K−1 and a final arm count d ≤ K. Begin with K−d universal matching slots. Store the independent core sets that can be matched to the slots already present. Each independent arm support S adds one slot.</p>
+<div class="formula">M_new = M_old ∪ {X independent: some v ∈ X ∩ S has X ∖ {v} ∈ M_old}.</div>
+<p>Accept exactly when every independent core set belongs to M. Equal states permit the same named sequences of future arms. This interface does not promise equivalence under arbitrary later graph edits. No small bound on the number of states is established.</p>
+<details><summary>Complete finite boundary application: M₅ = 17 <span class="badge proved">RECORDED CONSTRUCTION AND EXCLUSION</span></summary><div class="content"><p>The recorded implementation constructs order 17 and excludes order 18 using complete smaller-core generation. At order 18 the only root splits are four arms with a 13-vertex core, or five arms with a 12-vertex core; neither admits a finish. This recovers R(3,6)=18 by finite state search, not an enumeration-free general theorem. No computation was rerun for this page.</p></div></details>
+<p><a href="ramsey_finish_matching.md">Matchable-set proof, transition, scope, and recorded boundary application</a>.</p>
+</div></details>
+<details><summary>Arbitrary eligible cores and all predecessor splits <span class="badge open">OPEN FORMULATION</span></summary><div class="content">
+<ul><li><strong>THR-01 — proved:</strong> an exact joint-assignment count covers all eligible splits and side families. A positive count permits recovery of a join.</li><li><strong>THR-02 — open:</strong> a closed predecessor rule for the first positive count. An exact count expression is not yet the desired compression.</li></ul>
+</div></details>
+<details open><summary>Restricted core families <span class="badge partial">PARTIAL COVERAGE</span></summary><div class="branch">
+<details><summary>THR-07 · A join exists exactly when the two shore demands fit <span class="badge closed">PROVED · FAMILY CRITERION</span></summary><div class="content">
+<p>For p,q ≥ 1, d independent arms and allowance K, with unrestricted arm contacts, a join exists exactly when all three conditions hold:</p>
+<div class="formula">d ≤ K<br>1 + max(p,q) ≤ K<br>[d+p−K]<sub>+</sub> + [d+q−K]<sub>+</sub> ≤ d</div>
+<p>Here [x]<sub>+</sub> = max(0,x). Allocate distinct arms to the two shore demands and install matching contacts. Triangle avoidance prevents one arm from serving both shores.</p>
+</div></details>
+<details open><summary>THR-08 · The two visible bounds determine the least path-core allowance <span class="badge closed">PROVED · FAMILY CRITERION</span></summary><div class="branch">
+<p>For d ≥ 2 and n ≥ 1, the least allowance is:</p><div class="formula">K<sub>d</sub>(n) = max(d, 1 + ⌈n/2⌉).</div>
+<details><summary>The switch-point seed attains allowance d <span class="badge proved">PROVED · CONSTRUCTION</span></summary><div class="content"><p>Use P<sub>2d−2</sub> with d arms. Write the path L₁,R₁,…,L<sub>d−1</sub>,R<sub>d−1</sub>. Arm aᵢ contacts Lⱼ for j ≤ i and Rⱼ for j &gt; i, for i = 0,…,d−1.</p><p>No arm contacts consecutive path vertices. Every independent path set T blocks at least |T| distinct arms. The resulting allowance is exactly d.</p></div></details>
+<details><summary>Endpoint deletion attains the bound for shorter paths <span class="badge proved">PROVED</span></summary><div class="content"><p>Delete endpoints of the critical seed. Retain all arms. The arms give the lower bound d and the seed gives the matching upper bound.</p></div></details>
+<details><summary>Appending a tail attains the bound for longer paths <span class="badge proved">PROVED</span></summary><div class="content"><p>Append a tail without new arm contacts. A tail of t vertices adds at most ⌈t/2⌉ to the allowance, matching the compulsory root-plus-path bound.</p></div></details>
+<details><summary>Each critical seed contains its predecessor as an induced subgraph <span class="badge proved">PROVED</span></summary><div class="content"><p>Add one arm and one path pair. Every old arm takes the new right endpoint; the new arm takes all left endpoints and the root. No old edge changes. Deleting these three vertices recovers the preceding seed.</p></div></details>
+<details><summary>The path-core family maximum is 3K−1 for K ≥ 2 <span class="badge closed">PROVED · FAMILY BOUNDARY</span></summary><div class="content"><p>The arms require d ≤ K. The root and alternate path vertices require n ≤ 2K−2. The critical seed attains both on one assignment, so the family maximum is 1+K+(2K−2) = 3K−1.</p><p>This gives a construction in the unrestricted problem, but excludes order 3K only in this family.</p></div></details>
+</div></details>
+<details open><summary>Matched bipartite core on 2m vertices <span class="badge open">GENERAL CLASSIFICATION OPEN</span></summary><div class="branch">
+<p><strong>Different role from the extremal base above:</strong> this is a nonneighbor core of size 2m at allowance K=m+1, not a compulsory base of size 2K. Critical target: m+1 arms at allowance m+1. Choose independent arm supports so every independent core set T meets at least |T| distinct supports. This is the zero-spare-slot case of the matchable-set interface.</p>
+<details><summary>An ordered matching permits a critical join <span class="badge partial">PROVED · SUFFICIENT ONLY</span></summary><div class="content"><p>If the matched pairs can be ordered so every edge LⱼRₖ has j ≥ k, the switch-point construction works. Failure of this ordering does not exclude a join.</p></div></details>
+<details><summary>THR-10 · Every square-free matched core admits the critical join <span class="badge partial">PROVED · SUFFICIENT ONLY</span></summary><div class="content"><p>Every square-free bipartite core with a perfect matching on 2m vertices admits the critical join.</p><ul><li>One arm contacts the whole shore L.</li><li>For each r in R, one arm contacts r and all its nonneighbors in L.</li></ul><p>Any two left vertices have at most one common right neighbor. Together with the matching bound, this proves that each independent core set blocks enough arms. Square-freeness is sufficient, not claimed necessary.</p></div></details>
+<details><summary>THR-11 · An even cycle admits the critical join exactly when it is longer than four <span class="badge closed">PROVED · CRITICAL-SPLIT CRITERION</span></summary><div class="content"><p>C<sub>2m</sub> admits the critical join if and only if m ≥ 3.</p><ul><li>C₄: impossible by THR-07.</li><li>C₆,C₈,…: constructed by THR-10.</li></ul></div></details>
+<details open><summary>THR-09 · Passing a shore test is necessary and sufficient for the critical join <span class="badge refuted">REFUTED · SUFFICIENCY SURVIVES</span></summary><div class="branch">
+<p>Proposed criterion: on at least one shore, every nonempty X has at least |X|−1 opposite vertices adjacent to some but not all members of X.</p><p>Passing is sufficient and constructive. Failing on both shores is not sufficient for exclusion.</p>
+<details><summary>Counterexample: C₄ ⊔ K₂</summary><div class="content"><p>Let A,B be the opposite pairs of square vertices and xy the separate edge. The four supports are:</p><div class="formula">A ∪ {x}, &nbsp; A ∪ {y}, &nbsp; B ∪ {x}, &nbsp; B ∪ {y}.</div><p>Both shores fail the classifier, but these supports attain allowance four. An arm can serve the square and the separate edge at once. A general rule for composing component demands has not been established.</p></div></details>
+</div></details>
+</div></details>
+</div></details>
+</div></details>
+</div></details>
+<footer><p>Sources: <a href="../chatgpt/ramsey/ramsey_eight_check_conjecture_net.md">working conjecture net</a> · <a href="ramsey_path_core_switch_seeds.md">path-core proofs</a> · <a href="ramsey_root_loss_interface.md">root-loss formulation</a>.</p></footer>
+</main>
+<script>
+function revealAnchor() {
+ const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+ if (!target) return;
+ for (let node = target; node; node = node.parentElement) {
+  if (node.tagName === 'DETAILS') node.open = true;
+ }
+ requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+}
+window.addEventListener('hashchange', revealAnchor);
+revealAnchor();
+for (const [id, open] of [['expand',true],['collapse',false]]) {
+ document.getElementById(id).addEventListener('click',()=>{
+  document.querySelectorAll('details').forEach(node=>{node.open=open;});
+ });
+}
+</script>
+</body></html>

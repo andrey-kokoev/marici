@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R(3,4) — Relationship matrix</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #182a3d; background: #eef2f6; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(16px, 4vw, 48px); }
+main { max-width: 920px; margin: auto; }
+h1 { font-size: clamp(24px, 4vw, 36px); margin: 8px 0 24px; }
+h2 { font-size: 18px; margin: 0 0 12px; }
+p { line-height: 1.6; }
+.stage { color: #53667b; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; }
+section { background: white; border: 1px solid #d5dfe9; border-radius: 16px; padding: clamp(16px, 3vw, 28px); margin: 16px 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: separate; border-spacing: 8px; width: 100%; min-width: 340px; table-layout: fixed; }
+caption { text-align: left; padding: 0 8px 16px; color: #53667b; }
+th { font-size: 20px; padding: 12px 0; }
+th:first-child { width: 54px; }
+td { padding: 0; }
+.cell { width: 100%; min-height: 86px; border: 2px solid #cbd5e1; border-radius: 12px; background: #f5f7fa; color: #334155; cursor: pointer; font: inherit; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; }
+.cell .value { font-size: 24px; font-weight: 750; }
+.cell .reference { font-size: 14px; }
+.cell[data-state="R"] { background: #fff0ee; color: #a42123; border-color: #c73638; }
+.cell[data-state="B"] { background: #ebf3ff; color: #144eaa; border-color: #2869c7; }
+button:hover { filter: brightness(.96); }
+button:focus-visible { outline: 3px solid #7556d8; outline-offset: 3px; }
+.controls { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+#reset { border: 1px solid #8c9fb4; border-radius: 8px; background: white; padding: 10px 16px; font: inherit; cursor: pointer; }
+#status { color: #53667b; font-size: 14px; }
+.note { color: #53667b; font-size: 14px; }
+li { margin: 8px 0; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+<div class="stage">Stage 1 · R(3,4)</div>
+<h1>The 3 × 4 relationship matrix</h1>
+<section>
+<h2>Question:</h2>
+<p>What relations connect three row roles to four column roles?</p>
+</section>
+<section>
+<h2>Answer:</h2>
+<p>Each cell records one row–column relation. Select a cell to cycle through <strong>? → R → B → ?</strong>. Here, ? means unresolved, R means red, and B means blue.</p>
+<div class="scroll">
+<table aria-label="Three by four relationship matrix">
+<caption>Row roles: a₁, a₂, a₃. Column roles: b₁, b₂, b₃, b₄.</caption>
+<thead><tr><th scope="col">↔</th><th scope="col">b₁</th><th scope="col">b₂</th><th scope="col">b₃</th><th scope="col">b₄</th></tr></thead>
+<tbody id="matrix"></tbody>
+</table>
+</div>
+<noscript><p>Enable JavaScript to use the cells. The matrix is: [x₁₁, x₁₂, x₁₃, x₁₄]; [x₂₁, x₂₂, x₂₃, x₂₄]; [x₃₁, x₃₂, x₃₃, x₃₄].</p></noscript>
+<div class="controls"><button id="reset" type="button">Clear all cells</button><span id="status" role="status" aria-live="polite">All 12 cells are unresolved.</span></div>
+<h3>Check the third row against the first two</h3>
+<p>For this test only, R and B denote the two sides of a split. They do not encode the literal B and R letters in BRNN. Enter two rows, then enter the proposed third reading. The test never fills an unresolved cell.</p>
+<p id="split-check" role="status">Enter the first two rows.</p>
+<p class="note">Changes stay on this page until you reload it. These entries are provisional. No participant identities or shared-edge constraints have been assigned.</p>
+</section>
+<section>
+<h2>Unanswered:</h2>
+<details open><summary>Does this matrix require the BRNN pairing?</summary>
+<p><strong>No, not from its declared relations.</strong> In the initial matrix every cell is unresolved. Exchange columns 2 and 3: every cell reading stays the same, but the proposed first split 12|34 becomes 13|24. Thus a rule based only on these relations cannot select one as the first split. Using display order as an operation would add a rule.</p>
+<p>The four column references do determine the <em>family</em> of three splits into two pairs. Each split defines a partner for each column. Here is the resulting lookup table. Its rows are derived splits, not the original row participants. Its entries are column references, not colors.</p>
+<table aria-label="Partner lookup for the three splits"><thead><tr><th scope="col">Split</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody>
+<tr><th scope="row">12|34</th><td>2</td><td>1</td><td>4</td><td>3</td></tr>
+<tr><th scope="row">13|24</th><td>3</td><td>4</td><td>1</td><td>2</td></tr>
+<tr><th scope="row">14|23</th><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+</tbody></table>
+<p>If a source row specifies a 2+2 split, the lookup gives its unique within-pair exchange. The BRNN protocol supplies that interpretation for its marked rows. The editable matrix supplies neither the split nor the instruction to exchange partners. In particular, ? is not a neutral N occurrence.</p>
+</details>
+<details open><summary>Can two actual rows determine the third split?</summary>
+<p>Yes. In the marked BRNN example, read 1 for a B or R occurrence and 0 for an N occurrence. Keep the original labels as well as the bits. This example is separate from the editable cells; ? does not mean N.</p>
+<div class="scroll"><table aria-label="Split derived from two BRNN support readings"><thead><tr><th scope="col">Reading</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody>
+<tr><th scope="row">BRNN</th><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">BNRN</th><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><th scope="row">Equal?</th><td>1</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p>Test: read the two bits in each column. They must give 11, 10, 01, and 00 once each, in any order. Then equality of the bits produces the unique unused split. Reversing the bit names in either row can exchange the sides of a split but cannot change its unordered pairs.</p>
+<p>The last row is a <strong>computed comparison</strong>, not a third supplied participant. If an actual third row is proposed, its readings must agree with this row or its complement on all four column references to give the same split. Agreement of the bits alone does not prove identity of participants.</p>
+</details>
+<p>Which roles refer to the same participants? A self-entry is not an edge. Two entries for the same unordered pair must agree.</p>
+<p>The target is to explain why <strong>R(3,4) = 9</strong>: every red/blue coloring of the edges between nine vertices has a red triangle or a blue four-clique, while some coloring on eight vertices has neither.</p>
+<p>This rectangle alone does not prove that result. It has <strong>12 relation slots</strong>, not 12 vertices. It also does not show the relations within either role list.</p>
+</section>
+</main>
+<script>
+'use strict';
+const states = ['?', 'R', 'B'];
+const words = { '?': 'unresolved', R: 'red', B: 'blue' };
+const subs = ['', '₁', '₂', '₃', '₄'];
+const matrix = document.getElementById('matrix');
+const status = document.getElementById('status');
+const cells = [];
+function setState(button, state) {
+  button.dataset.state = state;
+  button.querySelector('.value').textContent = state;
+  button.setAttribute('aria-label', `Relation a${button.dataset.row} to b${button.dataset.column}: ${words[state]}. Select to change.`);
+}
+function compareThird(first, second, third) {
+  if ([...first,...second].includes('?')) return 'Enter the first two rows.';
+  if (new Set(first.map((x,j) => x + second[j])).size !== 4) return 'The first two rows do not give four different column signatures. They do not define the three-split test.';
+  const expected = first.map((x,j) => x === second[j] ? 'R' : 'B');
+  const opposite = expected.map(x => x === 'R' ? 'B' : 'R');
+  const matches = pattern => third.every((x,j) => x === '?' || x === pattern[j]);
+  const prefix = `Agreement: ${expected.join('')}; opposite reading: ${opposite.join('')}. `;
+  if (!matches(expected) && !matches(opposite)) return prefix + 'The entered third row excludes both readings.';
+  if (third.includes('?')) return prefix + 'Compatible so far; the third row is incomplete.';
+  return prefix + 'The third row has the same unordered split. This does not establish participant identity.';
+}
+function updateStatus() {
+  const count = { '?': 0, R: 0, B: 0 };
+  for (const button of cells) count[button.dataset.state]++;
+  status.textContent = `${count['?']} unresolved · ${count.R} red · ${count.B} blue`;
+  const readings = cells.map(button => button.dataset.state);
+  document.getElementById('split-check').textContent = compareThird(readings.slice(0,4),readings.slice(4,8),readings.slice(8,12));
+}
+for (let i = 1; i <= 3; i++) {
+  const row = document.createElement('tr');
+  const heading = document.createElement('th');
+  heading.scope = 'row';
+  heading.textContent = `a${subs[i]}`;
+  row.append(heading);
+  for (let j = 1; j <= 4; j++) {
+    const cell = document.createElement('td');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'cell';
+    button.dataset.row = String(i);
+    button.dataset.column = String(j);
+    const value = document.createElement('span');
+    value.className = 'value';
+    const reference = document.createElement('span');
+    reference.className = 'reference';
+    reference.textContent = `x${subs[i]}${subs[j]}`;
+    button.append(value, reference);
+    setState(button, '?');
+    button.addEventListener('click', () => {
+      setState(button, states[(states.indexOf(button.dataset.state) + 1) % states.length]);
+      updateStatus();
+    });
+    cells.push(button);
+    cell.append(button);
+    row.append(cell);
+  }
+  matrix.append(row);
+}
+document.getElementById('reset').addEventListener('click', () => {
+  for (const button of cells) setState(button, '?');
+  updateStatus();
+});
+</script>
+</body>
+</html>
