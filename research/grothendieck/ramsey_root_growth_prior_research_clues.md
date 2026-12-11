@@ -1,0 +1,21 @@
+# Prior-research clues for root-growth and contact excess
+
+This is a source review, not a new computational run. It corrects the impression that the recent zero-excess example and global obstruction were entirely new.
+
+1. [Pair-incidence coherence, §§7–8](../chatgpt/ramsey/ramsey_pair_incidence_coherence_22_to_23_2026-11-09.md) already contains the balanced order-22 root, a spectral proof that all roots cannot be balanced, and the exact order-23 defect equation a₁=2+D+Σ_{j≥3}(j−2)a_j. At order 22 the constant two is absent. In general, at a degree-K root with α≤K, a₀=0 and a₁=2h−T+Σ_{j≥3}(j−2)a_j. This is the relevant contrast between singleton and high-contact states. EXTREMAL-20/21 should be read against this prior result, not presented as discovery of the phenomenon.
+
+2. [Affine matching proof](../chatgpt/ramsey/ramsey_affine_matching_structural_proof.md) builds root+six labels+all fifteen pair states, hence forces the zero-excess root. The perfect incidence matching chooses which disjoint-pair edges to remove; it does not force global contact uniformity. [Common-frame handoff](../chatgpt/ramsey/ramsey_brnn_common_frame_handoff.md), 'Three-layer geometry', already records two output classes with 100 four-cycles each and root-count distributions {15:1,17:5,18:5,19:10,20:1} and {15:2,18:10,19:10}. Subtracting the common baseline 15 gives exactly the excess distributions measured recently for records 191 and 190. The constructor supplies an explanation, not merely another numerical match.
+
+3. [Neighborhood stability at 23](../chatgpt/ramsey/neighborhood_stability_at_twenty_three.md) proves that a triangle-free six-regular graph with even one three-stable root has at most 23 vertices. Its explicit order-23 example is three-stable at the selected root but has a rank-one improvement elsewhere, and α=7. Thus change of root can expose a high-rank local obstruction as a small one. This is not a proof for variable degrees or a new R(3,7) bound.
+
+4. [Hall–exterior reduction](../chatgpt/ramsey/ramsey_hall_exterior_reduction.md) retains which labels occur together, not just support sizes. In any triangle-free d-regular graph with α≤d, pairs within N(v) having only v as a common neighbor form a matching. Local perfect-matchability and this co-occurrence restriction constrain how the histogram is realized.
+
+5. [Quarter-turn to bipartite sector](../chatgpt/ramsey/ramsey_quarter_turn_to_bipartite_sector_2026-11-08.md) gives explicit induced 13→17→22 constructions. The move type changes from C₄ attachment to K₂,₃ attachment. The attempted repeated C₄ route reaches terminal order-21 outputs. This is a real source for transporting a root, unlike independent catalogue rows. It is not a universal successor classification.
+
+6. The script `research/chatgpt/ramsey/ramsey_27_to_35_embedding.py` explicitly seeks a 26-core as a NOT NECESSARILY INDUCED subgraph of order-27 outputs and deletes vertices/edges. `ramsey_35_to_39_open_edge.py` deletes a vertex and tests edge deletion before gluing ports. Their names must not be cited as proof of the induced nesting required by EXTREMAL-24. No result from either script was rerun here.
+
+7. [Intrinsic port-label obstruction](../chatgpt/ramsey/ramsey_intrinsic_port_label_obstruction.md) supersedes the earlier bounded no-return observations: two matching changes preserve the physical chart, but an endpoint isomorphism fixing the marked square permutes its ports. Operationally transported labels cannot be recovered naturally from graph+square alone. A rooted growth law may need an explicit frame or history. [Incidence moment duality, §6](../chatgpt/ramsey/ramsey_incidence_moment_duality_2026-11-09.md) also records a concrete obstruction to selecting pair-potential coefficients using only endpoint degrees, common-neighbor count, and independent-five-set frequency.
+
+## Immediate interpretation
+
+The older research points to signed contact defects, named co-occurrences, and compatibility across roots. It does not supply a derivation of the selected quadratic excess sequence. The explicit 13→17→22 construction is the first available chain on which to test the exact root-growth increment formula. Later deletion-and-repair bridges may require a different notion of growth than induced nesting.
