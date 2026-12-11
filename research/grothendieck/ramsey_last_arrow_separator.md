@@ -1,0 +1,23 @@
+# Separating the last arrow with an isolated label
+
+Use formal rational sums of unlabelled triangle-free graphs as tests. Evaluate a history on a shape by its vertex-order count, not by its order count divided by the automorphism order. These two coordinate systems differ by an invertible diagonal factor on each slice, so ranks and relations are unchanged. Define D_I to delete each vertex whose removal lowers the grade, with multiplicity. D_S deletes each other vertex. Evaluation of ue on G equals evaluation of u on D_e G (group orders by last vertex).
+
+Let X adjoin one isolated label. That label belongs to every maximum independent set. The old vertices retain their deletion classifications. Consequently D_I X = X D_I + 1. Define on each slice
+
+$$\Pi G=\sum_{k\ge0}\frac{(-1)^k}{k!}X^kD_I^kG.$$
+
+This is finite. Each summand replaces k successive grade-lowering deletions by k isolates, keeping order and grade fixed. In D_I Π, moving D_I past X^k cancels consecutive terms. Thus D_I Π = 0; Π is the identity on ker D_I, so it projects onto precisely that kernel. The formula uses no history basis. For instance on the three-vertex path, Π gives the path minus twice the graph consisting of an edge and an isolate. The two gain-deletions of the path cancel the two copies of the deletion of the isolate. Their stay-deletion sum is minus three times the edgeless two-vertex graph, not zero.
+
+**Separation test.** Every increase-ending population evaluates to zero on ΠG. If the evaluations on ΠG of the stay-ending populations retain their ordinary rank, then no nonzero reachable vector can belong to both images. This test does not claim that precomposition with Π fixes the numerical stay readouts. It preserves their distinctions precisely when its restriction is injective. The two surviving branch bases can then be joined without a mixed relation. Relations *within* an arrow can still be created.
+
+**Checks.** At every nonempty slice on one through nine labels (33 slices), the reachable stay rank is unchanged. At (8,4) the equations separate 15 stay directions from 4 increase directions. At (9,4) they separate 19 from 2; at (9,5), 29 from 19. As a stricter check at (8,4), even allowing arbitrary input shape weights the unprojected and projected stay decks both have rank 62, the increase deck rank 9, and the joint deck rank 71. Thus at that slice the deck identity explains separation independently of the choice of reachable basis.
+
+**Scope boundary.** Do not assert this for all shape populations at all slices. At (9,4) unrestricted ranks are 170 (stay), 3 (increase), and 172 (joint): the two unrestricted linear images have a one-dimensional intersection. The projected stay rank is 169. This equality of deficiencies follows in general for unrestricted inputs because the annihilator of ker D_I is precisely the full increase image. In the reachable subspace that mixed overlap is absent. The ranks concern rational linear spans, not necessarily equality of two positive histories. No all-orders reachability theorem is proved here.
+
+## Word-only exclusion at (9,4)
+
+For a subset J of the I positions in w, delete those positions and append |J| copies of I. Define Θw as the sum of the resulting words with signs (−1)^|J|. Keep multiplicities. An isolated vertex may occupy any I position; k named isolates may occupy k chosen I positions in k! orders. The factorial cancels the denominator in Π. Appending I^k evaluates the k gain-deletions. Thus f_{Θw}(G)=f_w(ΠG), and Θ respects equality of order-count functions. In Θ(wI) the terms with and without deletion of the final I cancel in pairs, even before evaluation.
+
+Use the bilinear form H(u,v) that counts fillings with word u in the usual order and word v in a second order, summed over all permutations of that order. Extend it linearly to signed words. For the 19 source basis histories u_i at (8,4), the matrix H(Θ(u_i S),Θ(u_j S)) has determinant **588 modulo 1009**. It is therefore nonsingular over Q. This is a criterion stated solely in words and prefix permutations: if a linear combination of reachable stays equals any reachable increase combination, apply Θ and pair with the 19 tests. All stay coefficients must vanish. More strongly the isolate identity kills the whole unrestricted increase image on graph tests, including the exceptional mixed direction. This does not give a history representing the inaccessible vector. The nine-label determinant was evaluated by grouping two-order counts by shape; a direct two-order check at four labels verifies the convention. No final-layer history basis or inverse enters the test.
+
+[Projector and exact-rank checks](ramsey_last_arrow_separator.py) · [word operator and Gram certificate](ramsey_word_last_arrow.py).

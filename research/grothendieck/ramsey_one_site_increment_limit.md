@@ -1,0 +1,13 @@
+# Why enlarging the pentagon splice cannot give the missing increments
+
+Let G have maximum possible order among triangle-free graphs with independence number at most a. The next row allows a+1. This argument uses extremality as a property of the **parent**, not the unknown threshold of the child.
+
+Every vertex v belongs to a maximum independent a-set: otherwise add a nonadjacent twin of v. An independent set containing both twins then has size at most a; those not containing both already project into G. This gives a larger legal parent. Also G−v has independence number a: otherwise append a disjoint edge to G−v to obtain a larger legal parent. In particular alpha(G−N[v])=a−1 and alpha(G−v)=a. The degree-bound and twin arguments require no parent catalogue.
+
+Delete v and insert a triangle-free patch P. Retain the edges of G−v and allow new cross edges only from N(v) to P. The new graph contains an independent set of size (a−1)+alpha(P), since no vertex of G−N[v] touches P. Thus alpha(P)≤2. By R(3,3)=6, |P|≤5: **even arbitrary cross edges at this one site gain at most four vertices**. Equality requires P=C5: at five vertices both P and its complement are triangle-free, forcing all degrees to be two.
+
+For the complete-join operation used in the pentagon splice, all cross edges run from N(v) to the same independent attachment set B in P. Now alpha(G−v)=a also gives alpha(P−B)≤1. Hence P−B is a clique of size at most two, and |B|≤2 since alpha(P)≤2. Thus **the complete-join gain is at most three**, attained by the pentagon splice (its inserted patch after removing the cycle root is a four-vertex path). This is not an upper bound on the Ramsey increment itself.
+
+If the parent is edge-minimal subject to alpha(G)≤a, not even arbitrary one-site contacts give gain four. For any neighbor u of v, deleting uv creates an independent (a+1)-set containing u,v. Its remaining a−1 vertices avoid N(v) and N(u). In the new graph, take those a−1 vertices and u; only u can touch P. If P=C5 then N_P(u) is independent of size at most two. Among the at least three unjoined patch vertices, some pair is independent, giving a+2 vertices, a contradiction. At order 13 and a=4 *every* admissible parent is edge-minimal: R(3,4)=9 forces minimum degree four and triangle exclusion forces maximum degree four. This rules out a one-site construction of the order-17 witness from order 13, not order 17 itself.
+
+More generally, delete r vertices of a common independent a-set, and attach only via neighbors of those r vertices. Its surviving a−r members miss the patch. Thus alpha(P)≤r+1 and the gain is at most R(3,r+2)−1−r. These caps are 4 and 6 at r=1 and r=2. They do not assert any patch attains them.
