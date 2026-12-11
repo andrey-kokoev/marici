@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The nine pairings: structure and obstruction</title>
+<style>:root{font-family:system-ui,sans-serif;color:#1b3046;background:#eef2f6;color-scheme:light}body{margin:0;padding:clamp(14px,3vw,38px)}main{max-width:1000px;margin:auto}section{background:white;border:1px solid #d3dce7;border-radius:14px;padding:clamp(16px,3vw,28px);margin:18px 0}h1{font-size:clamp(25px,4vw,36px)}h2{font-size:20px}p,li{line-height:1.65}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{padding:13px;border:1px solid #cbd6e2;text-align:left}th{background:#edf2f7}.formula{font-family:ui-monospace,monospace;line-height:1.9;padding:14px;background:#f1f5f9;border-radius:8px}.note{background:#fff2dc;border-radius:8px;padding:14px}.small{color:#53667a;font-size:14px}summary{cursor:pointer;font-weight:650;padding:10px 0}a{color:#245a98}</style></head>
+<body><main>
+<p class="small">Structural proof · no graph search</p><h1>What the nine antipodal pairings contain</h1>
+<p><a href="ramsey-antipodal-layers.html">Layer and circuit page</a> · <a href="ramsey34-six-port-test.html">Logical channel test</a></p>
+<section><h2>Question:</h2><p>Does the count of nine contain enough information to explain R(3,4) = 9?</p></section>
+<section><h2>Answer: the nine form three triples</h2><p>Each triple has a reciprocal-pair state p and two opposite four-cycle states q and q⁻¹. They satisfy q² = p. The grouping is preserved under every relabeling of the four generators. There is no preferred orientation for its two roots.</p>
+<div class="scroll"><table><thead><tr><th>Group</th><th>p: reciprocal pairs</th><th>q: four-cycle</th><th>q⁻¹: reverse</th></tr></thead><tbody>
+<tr><th>1</th><td>(12)(34)</td><td>(1324)</td><td>(1423)</td></tr>
+<tr><th>2</th><td>(13)(24)</td><td>(1234)</td><td>(1432)</td></tr>
+<tr><th>3</th><td>(14)(23)</td><td>(1243)</td><td>(1342)</td></tr>
+</tbody></table></div>
+<p class="small">Cycle notation: (1324) sends 1 to 3, 3 to 2, 2 to 4, and 4 to 1.</p>
+<h3>The middle six retain more than a count</h3><p>In state (12)(34), the middle pairs 12 and 34 are absent. In each of its two square roots, those SAME pairs occur twice. The other four pairs occur twice in the reciprocal state and once in each root.</p><p>Thus the middle multiplicities recover the triple to which a state belongs. They do not distinguish a four-cycle from its reverse. Directed route records retain that distinction.</p>
+<p class="note">Nine is a number of labeled configurations, not nine independent coordinates. The continuous matching polytope has affine dimension five: 12 allowed entries minus 7 independent row/column sum constraints.</p>
+</section>
+<section><h2>A stronger test: can removing one state give the legal eight?</h2><p><strong>Not if the edge-color rule uses only the bare pairings and the omitted state, and respects generator relabeling.</strong></p><p>After any one-state deletion, an allowed residual rotation has this action on the remaining eight:</p><div class="formula">two fixed states: u, v<br>one exchanged pair: x ↔ y<br>one four-cycle: c₁ → c₂ → c₃ → c₄ → c₁</div>
+<p>No legal eight-vertex Ramsey coloring can preserve a permutation of this form.</p>
+<details open><summary>Read the obstruction</summary><ol>
+<li>In a legal eight-vertex coloring, each vertex has two or three red neighbors. Four red neighbors would form a blue four-clique. Six blue neighbors would force a forbidden clique using R(3,3) = 6.</li>
+<li>A fixed state u must relate in the same color to all four c-states. That color cannot be red, since its red degree is at most three. The same applies to v.</li>
+<li>To have at least two red neighbors, both u and v must be red-adjacent to x and y.</li>
+<li>The edge u–v must therefore be blue, or u,v,x would be a red triangle.</li>
+<li>Any blue edge among the four c-states now forms a blue four-clique with u and v. But making every edge among the c-states red gives a red triangle.</li>
+</ol><p>Either way, the coloring fails. This argument does not enumerate graphs.</p></details>
+<details><summary>Why every deletion leaves that rotation</summary><p>Conjugation by a four-cycle q fixes q, q⁻¹, and q². It exchanges the other two reciprocal-pair states and cycles the other four four-cycle states.</p><p>If the omitted state is a four-cycle, use it as q. If the omitted state is a reciprocal-pair state p, choose a root q with q² = p. In either case two fixed states remain, plus one pair and one four-cycle.</p></details>
+</section>
+<section><h2>What this changes</h2><p>The nine pairings are a structured candidate carrier. But counting them and deleting one does not by itself construct the attaining Ramsey predecessor.</p><p>A successful construction on these eight states must distinguish something that the residual rotation exchanges. That distinction may come from the original row, face, or port marks. It need not be an external alignment.</p><p>The bare pairing model has discarded those marks. We must restore their actual source-defined incidence, not add arbitrary labels merely to choose a coloring.</p></section>
+<section><h2>Follow-up: retain the squared rotation</h2><p><a href="ramsey34-involution-predecessor.html">An explicit eight-state predecessor, its relation matrix, and the exclusion of nine.</a> The weaker involution forces a legal graph template. A marked constructor realizes it on eight of the nine pairings.</p></section>
+<section><h2>Unanswered:</h2><p>Which retained native relation breaks the residual rotation and determines the red/blue relations? Can that relation construct the eight-state predecessor and explain why the ninth cannot preserve it?</p><p class="small">Three algebra tests verified the displayed square roots, middle multiplicities, and residual orbit structure on the nine explicitly named permutations. Five existing interface tests also passed. No graph or coloring search was run. Browser rendering was not tested.</p></section>
+</main></body></html>

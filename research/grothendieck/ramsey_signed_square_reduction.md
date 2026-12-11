@@ -1,0 +1,12 @@
+# Reducing an adjacent directed square to the radius-four panel
+
+Use the signed directed rule `T` in `checkers/ramsey34_directed_readout_growth.py`. Rows descend and columns ascend, skipping zero. The signature keeps the four output signs and equality of output magnitudes, not the magnitudes themselves. A pair of consecutive same-sign headers has magnitude interval [a,a+1]. A pair straddling zero is called a seam.
+
+**Reduction.** Keep orientations and signs in each of the following replacements.
+
+1. Neither axis crosses the seam. Let the two intervals start at a and b. If they meet, subtract the same constant from both intervals until the smaller start is `min(2,a,b)`. With like signs the formula uses order, equality, and on a diagonal a possible increment of one. Unless the original smaller start is 1, all output magnitudes shift by that constant and no signed comparison changes kind. If the smaller start is 1, nothing was changed. With unlike signs the formula uses only the magnitude difference, except at (+1,-1), which the shift cannot create or remove. The reduced maximum is at most four.
+2. If the intervals are disjoint, replace them in their original order by [1,2] and [3,4]. With two positive inputs the output is the negative of the larger magnitude; with two negative inputs the magnitude is the smaller and its sign records which operand supplied it. Thus the same positions agree after replacement. With unlike signs the four differences between the negative and positive magnitudes stay on the same strict side of zero; the mixed formula is affine there. The replacement shifts every output by the same constant without changing any signs or magnitude equalities. There is no equal-input exception in this case.
+3. Exactly one axis crosses the seam. If the other interval starts at 1, keep it. Otherwise replace [a,a+1] by [2,3]. In row order (+1,-1), a positive column interval gives outputs (-a,-a-1;1-a,-a); a negative column interval gives (a+1,a;-1,-1). In column order (-1,+1), a positive row interval gives (-a,-a-1;1-a,-a). A negative row interval gives (1,a;1,a+1). Each resulting signature is constant for a>=2.
+4. Both axes cross the seam: the block is the seed and needs no reduction.
+
+Thus every adjacent square has a representative at radius four. The lower bound is finite: radius three gives 16 signatures and radius four gives 19. No cutoff on input magnitude is needed for the reduction.

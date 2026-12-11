@@ -1,0 +1,24 @@
+flowchart LR
+  c1["1"] --> U
+  c2["2"] --> U
+  c3["3"] --> U
+  c4["4"] --> U
+  U{"Split all four into two pairs"}
+  U --> A["12 | 34"]
+  U --> B["13 | 24"]
+  U --> C["14 | 23"]
+  A --> A0["(12)(34)"]
+  A --> A1["(1324)"]
+  A --> A2["(1423)"]
+  B --> B0["(13)(24)"]
+  B --> B1["(1234)"]
+  B --> B2["(1432)"]
+  C --> C0["(14)(23)"]
+  C --> C1["(1243)"]
+  C --> C2["(1342)"]
+  classDef input fill:#eef5ff,stroke:#3e648a,color:#172d40
+  classDef split fill:#fff3d6,stroke:#956d20,color:#342b14
+  classDef state fill:#eef7ec,stroke:#427046,color:#17341d
+  class c1,c2,c3,c4 input
+  class A,B,C split
+  class A0,A1,A2,B0,B1,B2,C0,C1,C2 state

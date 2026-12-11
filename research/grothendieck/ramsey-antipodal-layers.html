@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relation tables — layers, cones, and circuit closure</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#182a3d;background:#eef2f6;color-scheme:light}*{box-sizing:border-box}body{margin:0;padding:clamp(12px,3vw,36px)}main{max-width:1120px;margin:auto}h1{font-size:clamp(24px,4vw,36px);margin:8px 0 18px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px}p,li{line-height:1.6}.eyebrow,.muted{color:#52657a}.eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.08em}section,.panel{background:white;border:1px solid #d3dde7;border-radius:14px;padding:clamp(16px,3vw,26px);margin:16px 0}nav,.pager,.legend{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button{font:inherit;cursor:pointer}nav button,.pager button{border:1px solid #a9b9cb;background:white;border-radius:8px;padding:10px 16px;color:inherit}nav button[aria-pressed="true"]{background:#223f66;color:white;border-color:#223f66}button:focus-visible{outline:3px solid #8962cc;outline-offset:3px}button:disabled{opacity:.45;cursor:default}.scroll{overflow-x:auto}table{border-collapse:separate;border-spacing:5px;width:100%;table-layout:fixed}caption{text-align:left;color:#52657a;padding:8px 0 14px}th{font-size:16px;padding:10px 3px}th:first-child{width:72px}td{padding:0}td button{width:100%;min-height:86px;padding:10px 5px;border-radius:8px;border:1px solid #bccbd9;background:#f1f5f9;color:#30475f}td button span{display:block;font-size:12px;margin-top:5px}td button strong{font-size:18px}.inclusion{background:#edf5ff;border-color:#97b9e0}.opposite{background:#f6efff;border-color:#b79ad7}.identity{background:#edf7f0;border-color:#a1c7ae}td button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px #233f66}.legend span{padding:6px 10px;border-radius:6px;font-size:13px}.detail{border-left:4px solid #547aa6;padding-left:18px;min-height:130px}.detail h3{margin-top:8px}.route{font-family:ui-monospace,monospace;background:#f3f6fa;padding:10px;border-radius:6px;overflow-wrap:anywhere}.levels{display:flex;justify-content:center;align-items:center;gap:clamp(10px,3vw,30px);padding:12px}.level{border-radius:50%;width:44px;height:44px;display:grid;place-items:center;background:#e8edf3;font-size:21px;font-weight:700}.level.active{background:#223f66;color:white}.bridge{display:grid;grid-template-columns:1fr 1fr;gap:20px}.small{font-size:14px}.pager{justify-content:space-between;margin-top:20px}@media(max-width:600px){.bridge{grid-template-columns:1fr}table.wide{min-width:650px}table.medium{min-width:470px}}
+[hidden]{display:none!important}.circuit-controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.circuit-controls button{padding:10px 14px;border:1px solid #a9b9cb;background:white;border-radius:8px}.chosen{background:#dcf4eb;border:2px solid #218367}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-block;border:1px solid #a1c7ae;background:#edf7f0;border-radius:6px;padding:7px 12px}.chip.missing{background:#fff4e6;border-color:#d4ad73}.warning{padding:10px;background:#fff4e6;border-radius:8px}.proof{padding:12px;background:#f3f6fa;border-radius:8px}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Working carrier · four named directions · not yet a Ramsey derivation</div>
+<h1>Relation tables, layer by layer</h1>
+<section>
+<h2>Question:</h2>
+<p>How do the two endpoints, the two groups of four, and the middle six relate?</p>
+<div class="levels" aria-label="Layer sizes: 1, 4, 6, 4, 1"><span class="level" data-level="0">1</span><span class="level" data-level="1">4</span><span class="level" data-level="2">6</span><span class="level" data-level="3">4</span><span class="level" data-level="4">1</span></div>
+<p class="small muted">A label names a subset of {1,2,3,4}. For example, 12 means {1,2}, not twelve. The left endpoint is ∅; the right endpoint is 1234. Antipodes are complementary subsets. They remain distinct references on this page.</p>
+</section>
+<nav aria-label="Choose a layer"><button type="button" data-stage="0" aria-pressed="true">1. One and one</button><button type="button" data-stage="1" aria-pressed="false">2. Four and four</button><button type="button" data-stage="2" aria-pressed="false">3. The middle six</button><button type="button" data-stage="3" aria-pressed="false">4. Cone to arrow</button><button type="button" data-stage="4" aria-pressed="false">5. Close the circuits</button></nav>
+<section>
+<h2>Answer: <span id="stage-title"></span></h2>
+<p id="stage-description"></p>
+<div class="legend"><span class="inclusion">⊆ subset inclusion</span><span class="opposite">A antipodal pairing</span><span class="identity">= same reference</span><span>∩ shared generator labels</span></div>
+<div id="circuit-controls" class="circuit-controls" hidden><button id="one-circuit" type="button">Load one-circuit example</button><button id="two-circuits" type="button">Load two-circuit example</button><button id="clear-pairing" type="button">Clear pairing</button></div>
+<p id="pairing-message" role="status" aria-live="polite"></p>
+<div class="scroll"><table id="relation-table"><caption id="caption"></caption><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+<p class="small muted">Select a cell to inspect its references and routes. A subset relation specifies a boundary. It does not supply a comparison witness.</p>
+<div id="detail" class="detail" aria-live="polite"></div>
+<div id="middle-bridges" hidden>
+<h3>Where each middle reference connects</h3>
+<p class="small">Each pair has two incoming subset links from the left four and two outgoing links to the right four. These are proposed generating arrows of the subset diagram, not derived native operations.</p>
+<div class="scroll"><table class="medium"><caption>One retained pair connects both sides.</caption><thead><tr><th>Pair</th><th>From the left</th><th>To the right</th><th>Antipode</th></tr></thead><tbody id="bridge-body"></tbody></table></div>
+</div>
+<div class="pager"><button id="previous" type="button">← Previous layer</button><span id="position" class="small muted"></span><button id="next" type="button">Next layer →</button></div>
+</section>
+<section>
+<h2>Unanswered:</h2>
+<p>Which subset links are native operations? Which square boundaries have comparison witnesses? Does the antipodal pairing act on the retained marks?</p>
+<p><a href="ramsey34-six-port-test.html">Test the six logical ports against actual Ramsey attachment clauses.</a></p>
+<p><a href="nine-antipodal-pairings.html">Deeper: the nine pairings form three triples, but residual symmetry obstructs an unmarked eight-state predecessor.</a></p>
+<p class="small muted">The tables show a proposed carrier, not a test for red triangles or blue four-cliques. Nothing here derives R(3,4) = 9. No endpoints, histories, or cells are merged by the interface.</p>
+</section>
+<noscript><p>Enable JavaScript to inspect the three layer tables, the retained arrow view, and the manual circuit pairing table.</p></noscript>
+</main>
+<script>
+'use strict';
+const U = [1,2,3,4];
+const left = [[1],[2],[3],[4]];
+const right = left.map(complement);
+const middle = [[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]];
+function label(s) { return s.length ? s.join('') : '∅'; }
+function complement(s) { return U.filter(x => !s.includes(x)); }
+function same(s,t) { return s.length === t.length && s.every(x => t.includes(x)); }
+function subset(s,t) { return s.every(x => t.includes(x)); }
+function intersect(s,t) { return s.filter(x => t.includes(x)); }
+function added(s,x) { return [...s,x].sort((a,b) => a-b); }
+const matching = [null,null,null,null];
+let pairingMessage = '';
+function pairingData(values) {
+  const selected = values.map((target,index) => ({source:index+1,target})).filter(x => x.target !== null);
+  const valid = selected.every(x => U.includes(x.target) && x.target !== x.source) && new Set(selected.map(x => x.target)).size === selected.length;
+  const coverage = middle.map(pair => ({pair, sources:selected.filter(x => pair.includes(x.source) && !pair.includes(x.target)).map(x => x.source)}));
+  const complete = valid && selected.length === 4;
+  const cycles = [];
+  if (complete) {
+    const seen = new Set();
+    for (const start of U) {
+      if (seen.has(start)) continue;
+      const cycle = []; let i = start;
+      do { cycle.push(i); seen.add(i); i = values[i-1]; } while (i !== start);
+      cycles.push(cycle);
+    }
+  }
+  return {selected,valid,complete,coverage,cycles};
+}
+function relation(stage,s,t) {
+  if (stage === 4) {
+    const i=s[0], j=complement(t)[0];
+    if (i === j) return {symbol:'A',text:'fixed antipodal link',style:'opposite'};
+    return matching[i-1] === j
+      ? {symbol:'M ✓',text:'selected; click to remove',style:'chosen'}
+      : {symbol:'⊆',text:'select as M-link',style:'inclusion'};
+  }
+  if (stage === 3) return {symbol:'F : A → B',text:'retained boundary; admission open',style:'inclusion'};
+  if (stage === 0) return {symbol:'⊆ + A', text:'four additions; antipodes', style:'opposite'};
+  if (stage === 1) return subset(s,t)
+    ? {symbol:'⊆',text:'two additions',style:'inclusion'}
+    : {symbol:'A',text:'antipodes; no inclusion',style:'opposite'};
+  if (same(s,t)) return {symbol:'=',text:'same reference',style:'identity'};
+  if (same(complement(s),t)) return {symbol:'A',text:'antipodes; disjoint',style:'opposite'};
+  return {symbol:'∩ '+label(intersect(s,t)),text:'shared label; no inclusion',style:''};
+}
+const stages = [
+  {title:'one endpoint and one endpoint', description:'Start with the 1 × 1 table. The endpoints are antipodal and are also related by subset inclusion. There are four additions between them, not one generating edge.', rows:[[]], columns:[U], caption:'Rows: the left endpoint. Columns: the right endpoint.', levels:[0,4]},
+  {title:'four references and four references', description:'Rows are the four singletons. Columns are their antipodal triples. The four diagonal cells are antipodal pairings. Each of the other twelve cells has a two-step subset boundary through two middle pairs.', rows:left, columns:right, caption:'Rows: 1, 2, 3, 4. Columns: 234, 134, 124, 123, in antipodal order.', levels:[1,3]},
+  {title:'the six middle references', description:'Compare the middle six with themselves. The diagonal retains identity. Six cells record three antipodal pairs in both directions. The other cells share one generator label; they are not subset arrows.', rows:middle, columns:middle, caption:'Rows and columns use the same six references: 12, 13, 14, 23, 24, 34.', levels:[2]},
+  {title:'cone to a retained arrow', description:'Use A = ∅ and B = 1234 as the two boundary references. Keep the interior diagram and all its comparison obligations inside one candidate arrow record. This changes the presentation; it does not erase the interior or prove its compatibility.', rows:[[]], columns:[U], caption:'One boundary slot. Select it to inspect the retained cone data.', levels:[0,1,2,3,4]},
+  {title:'glue two pairings into circuits', description:'Keep the four antipodal A-links fixed. Select one off-diagonal M-link in each row and each column. Each M-link retains BOTH middle routes of its square boundary. Click a selected link to remove it. No pairing is chosen automatically.', rows:left, columns:right, caption:'Rows are left references. Columns are right references. A marks the fixed pairing; M marks your second pairing.', levels:[1,2,3]}
+];
+const byId = id => document.getElementById(id);
+let activeStage = 0;
+let selectedCell = null;
+function addText(parent, tag, text, className='') {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  element.className = className;
+  parent.append(element);
+  return element;
+}
+function inspect(s,t,button) {
+  if (activeStage === 4) {
+    const i=s[0], j=complement(t)[0];
+    if (i === j) pairingMessage = 'This is the fixed antipodal A-link. It is not an available M-link.';
+    else if (matching[i-1] === j) { matching[i-1] = null; pairingMessage = 'Removed the M-link from '+i+'.'; }
+    else if (matching.some((target,index) => target === j && index !== i-1)) pairingMessage = 'That right reference already has an M-link. Remove that link first. No existing link was changed.';
+    else { matching[i-1] = j; pairingMessage = 'Set M: '+i+' → '+label(t)+'.'; }
+    render(4);
+    const row = byId('table-body').children[i-1];
+    row.children[j].children[0].focus();
+    return;
+  }
+  if (selectedCell) selectedCell.setAttribute('aria-pressed','false');
+  selectedCell = button;
+  button.setAttribute('aria-pressed','true');
+  const box = byId('detail'); box.replaceChildren();
+  addText(box,'h3',label(s)+' compared with '+label(t));
+  if (activeStage === 3) {
+    addText(box,'h3','Candidate record: F = (A, B, interior diagram, cone data, witnesses)');
+    addText(box,'p','For each interior reference S, retain a left leg pS : A → XS and a right leg qS : XS → B. The right side is a cocone, so composition points toward B. Two outward cones would instead give a span, not an arrow A → B.');
+    addText(box,'div','A ── pS ──→ XS ── qS ──→ B','route');
+    addText(box,'p','For each interior arrow d : XS → XT, retain comparisons pT ⇒ d ∘ pS and qS ⇒ qT ∘ d. These are obligations, not consequences of the displayed shape. Higher comparisons must also agree.');
+    addText(box,'div','qS ∘ pS ⇒ qT ∘ d ∘ pS ⇒ qT ∘ pT','route');
+    addText(box,'p','This is the required route comparison, using a reversed left comparison when needed. Reversal must be admitted. For ordinary commuting diagrams these comparisons are equalities.');
+    addText(box,'h3','Six middle factorizations — all retained');
+    for (const pair of middle) {
+      const outside = complement(pair);
+      addText(box,'div','A → '+pair[0]+' or '+pair[1]+' → '+label(pair)+' → '+label(added(pair,outside[0]))+' or '+label(added(pair,outside[1]))+' → B','route');
+    }
+    addText(box,'p','Each middle pair has two left boundary routes and two right boundary routes. The six entries retain all 24 monotone endpoint paths of this proposed four-direction diagram. This count is not a Ramsey capacity.');
+    addText(box,'h3','Admission status: unresolved');
+    addText(box,'p','The structural boundary is displayed. Native edge actions, cone witnesses, and higher compatibility have not been supplied. Thus F is a candidate retained arrow record, not a proved native arrow or a chosen common effect.');
+    addText(box,'p','Expanding F must recover the same occurrence references and witnesses. If the record is later used as one arrow in a larger square, its interior must remain available. No identity between A and B is introduced.');
+  } else if (activeStage === 0) {
+    addText(box,'p','The retained references are distinct: ∅ ≠ 1234. The proposed antipodal map exchanges them. Applying complement twice recovers the original subset.');
+    addText(box,'div','One boundary route: ∅ → 1 → 12 → 123 → 1234','route');
+    addText(box,'div','Another boundary route: ∅ → 2 → 12 → 124 → 1234','route');
+    addText(box,'p','These are routes in the proposed subset diagram. Their comparison is unresolved. The diagram does not identify either route with an identity history.');
+  } else if (activeStage === 1 && subset(s,t)) {
+    const extra = t.filter(x => !s.includes(x));
+    const p = added(s,extra[0]), q = added(s,extra[1]);
+    addText(box,'div',label(s)+' → '+label(p)+' → '+label(t),'route');
+    addText(box,'div',label(s)+' → '+label(q)+' → '+label(t),'route');
+    addText(box,'p','These two middle references form the two routes of a square boundary.');
+    addText(box,'p','α: comparison of these routes — unresolved. The six middle references are shared across these cells; a pair is not copied into a new participant each time it appears.');
+  } else if (activeStage === 1) {
+    addText(box,'p',label(t)+' is the complement of '+label(s)+'. Neither is a subset of the other. This is an antipodal pairing, not a forward subset arrow.');
+    addText(box,'p','A comparison of their attached data remains unresolved. No inverse arrow is inferred.');
+  } else {
+    if (same(s,t)) addText(box,'p','Both table positions name the same middle reference. This is identity of the subset label; it does not identify distinct histories that reach it.');
+    else if (same(complement(s),t)) addText(box,'p','These are complementary middle references. They share no generator label. The pairing does not merge them or supply a transport witness.');
+    else addText(box,'p','Shared label: '+label(intersect(s,t))+'. Their union is '+label([...new Set([...s,...t])].sort())+'. Neither pair includes the other.');
+    for (const pair of same(s,t) ? [s] : [s,t]) {
+      const incoming = left.filter(x => subset(x,pair)).map(label);
+      const outgoing = right.filter(x => subset(pair,x)).map(label);
+      addText(box,'div',incoming.join(' or ')+' → '+label(pair)+' → '+outgoing.join(' or '),'route');
+    }
+    addText(box,'p','The links on each side give square boundaries toward ∅ and 1234. Their witnesses, and the comparison between antipodal square data, remain unresolved.');
+  }
+}
+function renderCircuitSummary() {
+  const box=byId('detail'); box.replaceChildren();
+  const data=pairingData(matching);
+  addText(box,'h3',data.complete ? data.cycles.length+' closed circuit'+(data.cycles.length === 1 ? '' : 's') : data.selected.length+' of 4 M-links selected');
+  if (!data.complete) addText(box,'p','Complete the pairing to obtain a permutation return. A partial set of links is not reported as a closed carrier.');
+  else {
+    addText(box,'p','Follow an M-link to the right, then A⁻¹ back to the left. A⁻¹ reverses the antipodal label correspondence; it is not an assumed inverse of a native payload arrow.');
+    for (const cycle of data.cycles) {
+      const route=['L'+cycle[0]];
+      for (const i of cycle) {
+        const j=matching[i-1];
+        route.push('—M→ R'+label(complement([j])),'—A⁻¹→ L'+j);
+      }
+      addText(box,'div',route.join(' '),'route');
+      addText(box,'p',cycle.length+' return steps; '+(2*cycle.length)+' alternating pairing links. Each M-link still contains its two middle paths.','small');
+    }
+  }
+  const used=data.coverage.filter(item => item.sources.length);
+  addText(box,'h3','Middle references retained: '+used.length+' of 6');
+  const chips=addText(box,'div','','chips');
+  for (const item of data.coverage) {
+    const text=label(item.pair)+' · '+(item.sources.length ? item.sources.length+' M-square'+(item.sources.length === 1 ? '' : 's') : data.complete ? 'missing' : 'not yet used');
+    addText(chips,'span',text,'chip'+(item.sources.length ? '' : ' missing'));
+  }
+  if (data.complete) {
+    addText(box,'p',used.length === 6
+      ? 'All-six retention holds for this pairing. Its alternating carrier is one circuit. The two source endpoints ∅ and 1234 remain outside this eight-port circuit.'
+      : 'All-six retention fails for this pairing. Its alternating carrier is two circuits. The missing pairs are the two reciprocal return pairs.','warning');
+  }
+  addText(box,'h3','Expand the selected M-links');
+  if (!data.selected.length) addText(box,'p','Select an off-diagonal cell to display both of its middle routes.');
+  for (const {source:i,target:j} of data.selected) {
+    const target=complement([j]);
+    addText(box,'h3','M: '+i+' → '+label(target));
+    for (const pair of middle.filter(pair => pair.includes(i) && subset(pair,target))) addText(box,'div',i+' → '+label(pair)+' → '+label(target),'route');
+    addText(box,'p','Square comparison witness: unresolved.','small muted');
+  }
+  addText(box,'h3','Why one circuit uses all six');
+  addText(box,'p','Write M(i) = complement({σ(i)}). A completed pairing makes σ a permutation without fixed points. A middle pair {i,j} is absent exactly when σ(i)=j and σ(j)=i. Thus a four-cycle omits no pair. Two two-cycles omit their two reciprocal pairs. This proof assumes that BOTH middle routes of every M-link are retained.','proof');
+  addText(box,'p','This glues incidence links; it does not yet construct the cone witnesses or an admitted arrow from ∅ to 1234. The rule requiring a pairing, and the rule requiring all six middle references, remain proposed rules.');
+}
+function render(stage) {
+  activeStage = stage; selectedCell = null;
+  const current = stages[stage];
+  byId('stage-title').textContent = current.title;
+  byId('stage-description').textContent = current.description;
+  byId('caption').textContent = current.caption;
+  byId('relation-table').className = stage === 2 ? 'wide' : stage === 1 || stage === 4 ? 'medium' : '';
+  byId('circuit-controls').hidden = stage !== 4;
+  byId('pairing-message').textContent = stage === 4 ? pairingMessage : '';
+  document.querySelectorAll('[data-stage]').forEach(button => button.setAttribute('aria-pressed',String(Number(button.dataset.stage) === stage)));
+  document.querySelectorAll('[data-level]').forEach(item => item.classList.toggle('active',current.levels.includes(Number(item.dataset.level))));
+  const head = byId('table-head'), body = byId('table-body');
+  head.replaceChildren(); body.replaceChildren();
+  const heading = document.createElement('tr');
+  addText(heading,'th','row / col').scope = 'col';
+  for (const t of current.columns) addText(heading,'th',label(t)).scope = 'col';
+  head.append(heading);
+  let initial;
+  for (const s of current.rows) {
+    const row = document.createElement('tr');
+    addText(row,'th',label(s)).scope = 'row';
+    for (const t of current.columns) {
+      const r = relation(stage,s,t);
+      const cell = document.createElement('td');
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = r.style;
+      button.setAttribute('aria-pressed',String(stage === 4 && matching[s[0]-1] === complement(t)[0]));
+      button.setAttribute('aria-label',label(s)+' compared with '+label(t)+': '+r.text);
+      addText(button,'strong',r.symbol); addText(button,'span',r.text);
+      button.addEventListener('click',() => inspect(s,t,button));
+      cell.append(button); row.append(cell);
+      if (!initial || (stage === 1 && same(s,[1]) && same(t,[1,3,4]))) initial = {s,t,button};
+    }
+    body.append(row);
+  }
+  byId('middle-bridges').hidden = stage !== 2;
+  byId('previous').disabled = stage === 0;
+  byId('next').disabled = stage === stages.length-1;
+  byId('position').textContent = 'Stage '+(stage+1)+' of '+stages.length;
+  if (stage === 4) renderCircuitSummary();
+  else inspect(initial.s,initial.t,initial.button);
+}
+for (const pair of middle) {
+  const row = document.createElement('tr');
+  addText(row,'th',label(pair)).scope = 'row';
+  addText(row,'td',left.filter(s => subset(s,pair)).map(label).join(', '));
+  addText(row,'td',right.filter(t => subset(pair,t)).map(label).join(', '));
+  addText(row,'td',label(complement(pair)));
+  byId('bridge-body').append(row);
+}
+document.querySelectorAll('[data-stage]').forEach(button => button.addEventListener('click',() => render(Number(button.dataset.stage))));
+byId('previous').addEventListener('click',() => { if (activeStage > 0) render(activeStage-1); });
+byId('next').addEventListener('click',() => { if (activeStage < stages.length-1) render(activeStage+1); });
+function loadPairing(values,message) {
+  matching.splice(0,4,...values); pairingMessage=message; render(4);
+}
+byId('one-circuit').addEventListener('click',() => loadPairing([2,3,4,1],'Loaded a declared example: return 1 → 2 → 3 → 4 → 1. No search was run.'));
+byId('two-circuits').addEventListener('click',() => loadPairing([2,1,4,3],'Loaded a declared example: returns 1 ↔ 2 and 3 ↔ 4. No search was run.'));
+byId('clear-pairing').addEventListener('click',() => loadPairing([null,null,null,null],'Cleared all M-links. The fixed antipodal pairing is retained.'));
+render(0);
+</script>
+</body>
+</html>

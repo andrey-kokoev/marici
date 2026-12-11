@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R(3,4): test the six logical ports</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#1c3045;background:#edf2f6;color-scheme:light}*{box-sizing:border-box}body{margin:0;padding:clamp(12px,3vw,36px)}main{max-width:1050px;margin:auto}h1{font-size:clamp(24px,4vw,36px)}h2{font-size:20px}h3{font-size:17px}p,li{line-height:1.65}section{background:white;border:1px solid #d2dce7;border-radius:14px;padding:clamp(16px,3vw,28px);margin:18px 0}.small{font-size:14px;color:#52657a}.formula{font-family:ui-monospace,monospace;background:#f2f5fa;border-radius:8px;padding:14px;line-height:1.9;overflow-wrap:anywhere}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}caption{text-align:left;padding:10px 0;color:#52657a}th,td{border:1px solid #ced9e5;padding:12px;text-align:left;vertical-align:top}th{background:#edf2f7}.proof{border-left:5px solid #248159}.refute{border-left:5px solid #bc4f45}.neutral{border-left:5px solid #667cba}details{padding:10px 0}summary{cursor:pointer;font-weight:650}summary:focus-visible,a:focus-visible{outline:3px solid #7960c3;outline-offset:3px}.warning{background:#fff2dc;padding:14px;border-radius:8px}a{color:#245a98}.pills{display:flex;gap:10px;flex-wrap:wrap}.pills span{padding:8px 12px;background:#edf2f7;border-radius:8px}
+</style>
+</head>
+<body>
+<main>
+<p class="small">Working test · direct clause derivation · no search</p>
+<h1>Six logical ports: what survives the Ramsey test?</h1>
+<p><a href="ramsey-antipodal-layers.html">Return to the layer and circuit page</a></p>
+<section>
+<h2>Question:</h2>
+<p>Can proof, refutation, and neutrality be retained on both the incoming and outgoing sides without losing joint inputs?</p>
+<p class="warning"><strong>Result:</strong> the three response types work. A requirement of exactly one partner per type does not follow. The examples below give outgoing counts <strong>0–1–2</strong> and <strong>1–2–0</strong>.</p>
+</section>
+<section>
+<h2>Answer: start with actual attachment constraints</h2>
+<p>Old vertices: 1, 2, 3, 4. Red edges: <strong>1–2 and 2–3</strong>. All other old edges are blue. Add a proposed vertex v. Write r₁ for “v–1 is red”, and similarly for the other vertices. Blue means ¬r₁, not a third value.</p>
+<div class="formula">C₁₂: ¬r₁ ∨ ¬r₂<br>C₂₃: ¬r₂ ∨ ¬r₃<br>C₁₃₄: r₁ ∨ r₃ ∨ r₄</div>
+<p>The first two clauses prevent new red triangles. The third prevents a new blue four-clique through the old blue triangle {1,3,4}. Together they are the exact legal-attachment condition for this old coloring.</p>
+<p class="small">A set such as {1,4} below gives all red neighbors of v. Every other attachment edge is blue. These vertex labels are not yet the generator labels of the antipodal cube.</p>
+</section>
+<section>
+<h2>1. Incoming evidence for one target: r₁</h2>
+<div class="scroll"><table>
+<caption>Three different source contexts, not three simultaneous outcomes.</caption>
+<thead><tr><th>Response</th><th>Retained source context</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr class="proof"><th scope="row">Prove r₁</th><td>¬r₃ ∧ ¬r₄</td><td>C₁₃₄ forces r₁. Full completion: {1}.</td></tr>
+<tr class="refute"><th scope="row">Refute r₁</th><td>r₂</td><td>C₁₂ forces ¬r₁. Full completion: {2,4}.</td></tr>
+<tr class="neutral"><th scope="row">Neutral to r₁</th><td>¬r₂ ∧ ¬r₃ ∧ r₄</td><td>Both {4} and {1,4} are legal. The target can be false or true.</td></tr>
+</tbody></table></div>
+<details><summary>Why the two proof inputs must remain together</summary>
+<p>¬r₃ alone does not prove r₁: completion {4} is a counterexample.</p>
+<p>¬r₄ alone does not prove r₁: completion {3} is a counterexample.</p>
+<p>But ¬r₃ ∧ ¬r₄ does prove r₁. Replacing the joint input with two separate sufficient arrows would assert two false implications.</p>
+<div class="formula">(¬r₃, ¬r₄) ── joint clause C₁₃₄ ──→ r₁</div>
+</details>
+</section>
+<section>
+<h2>2. Outgoing evidence from source r₁ = true</h2>
+<p>Substitution leaves ¬r₂, while r₃ and r₄ are free. The exact completion family is {1} ∪ T, where T is any subset of {3,4}.</p>
+<div class="pills"><span>Proof: 0 targets</span><span>Refutation: 1 target</span><span>Neutrality: 2 targets</span></div>
+<div class="scroll"><table>
+<caption>Targets are the unassigned positive variables r₂, r₃, r₄.</caption>
+<thead><tr><th>Outgoing port</th><th>Targets</th><th>Evidence retained</th></tr></thead>
+<tbody>
+<tr class="proof"><th scope="row">Proof</th><td>Empty</td><td>No unassigned target is forced true.</td></tr>
+<tr class="refute"><th scope="row">Refutation</th><td>r₂</td><td>r₁ and C₁₂ force ¬r₂.</td></tr>
+<tr class="neutral"><th scope="row">Neutrality</th><td>r₃ and r₄</td><td>For r₃: {1} and {1,3}.<br>For r₄: {1} and {1,4}.</td></tr>
+</tbody></table></div>
+<details><summary>Check the residual clauses</summary><div class="formula">C₁₂ becomes ¬r₂.<br>C₂₃ is then satisfied.<br>C₁₃₄ is satisfied by r₁.<br>No remaining clause restricts r₃ or r₄.</div><p>Freedom of the two variables is joint in this example. Separate neutral records do not establish such independence in general; keep the original clauses.</p></details>
+</section>
+<section>
+<h2>3. Outgoing evidence from source r₂ = true</h2>
+<p>The first two clauses force r₁ and r₃ false. The last then forces r₄ true. The only completion is {2,4}.</p>
+<div class="pills"><span>Proof: 1 target</span><span>Refutation: 2 targets</span><span>Neutrality: 0 targets</span></div>
+<div class="scroll"><table>
+<caption>Targets are the unassigned positive variables r₁, r₃, r₄.</caption>
+<thead><tr><th>Outgoing port</th><th>Targets</th><th>Evidence retained</th></tr></thead>
+<tbody>
+<tr class="proof"><th scope="row">Proof</th><td>r₄</td><td>r₂ ⇒ (¬r₁ ∧ ¬r₃); together with C₁₃₄ this forces r₄.</td></tr>
+<tr class="refute"><th scope="row">Refutation</th><td>r₁ and r₃</td><td>C₁₂ and C₂₃, respectively.</td></tr>
+<tr class="neutral"><th scope="row">Neutrality</th><td>Empty</td><td>Every remaining target is determined.</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>4. What the port record must retain</h2>
+<div class="formula">record = (old coloring, full source context, target, response type, evidence)</div>
+<p>Index the same record by its source for the outgoing view and by its target for the incoming view. Do not invent a second relation for the other view. Contexts and target queries remain different types.</p>
+<ul><li>A port may hold no records or several records.</li><li>A joint proof retains all its inputs as one condition.</li><li>A neutral response retains two opposite-valued legal completions.</li><li>The original clauses remain inside the packet.</li><li>An impossible source is marked obstructed, not both proof and refutation.</li></ul>
+<p>A refutation of r₂ is already a proof of ¬r₂. Counting both as two partners would duplicate one piece of evidence by changing the target convention.</p>
+</section>
+<section>
+<h2>Unanswered:</h2>
+<p>Can the native carrier encode and compose these typed records while preserving the exact attachment clauses? Until then, neither a fixed three-in/three-out degree nor permutation-circuit closure follows.</p>
+<p class="small">All displayed results follow by direct substitution in the three clauses. This page displays fixed derivations; it does not run a graph search or a solver. Open the evidence sections to inspect the steps.</p>
+</section>
+</main>
+</body>
+</html>

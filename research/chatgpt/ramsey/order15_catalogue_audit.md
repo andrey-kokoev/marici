@@ -1,0 +1,11 @@
+# External audit of the triangle route before the end copies
+
+This is a post-construction check of necessity at order 24. It is not a rule to select a write, a stopping signal, or an independent proof of catalogue completeness.
+
+**Source.** Brendan McKay's [combinatorial data page](https://users.cecs.anu.edu.au/~bdm/data/ramsey.html), section “Extremal Ramsey(4,5)-graphs,” identifies `r45_24.g6` as the complete list, including the additional graphs found in 2016. The file used here has 352366 lines and SHA-256 `83ca4028f206b2fa4315ef219b8c2c57c7835209673dd8183d8fb4353bd4fdd0`. The file is not vendored.
+
+**Replication.** Download `https://users.cecs.anu.edu.au/~bdm/data/r45_24.g6` separately. In this directory run `python -B check_order15_catalogue.py PATH/TO/r45_24.g6` (Node required). Without an argument the script checks a standalone order-14 counterexample, including every forbidden clique and every possible outside primary row.
+
+**What is counted.** Vertices of the source prefix keep their labels. In each catalogue representative, count all injective induced maps of that prefix. Do not prescribe the number of new neighbors or their contacts. The matcher fixes one vertex at a time, tests both links and misses to the assigned vertices, and removes used images. Its first edge is (13,14) at order 15 and (13,2) at order 14. Both edges already have four common neighbors in the prefix and cannot have a fifth in a legal host. At order 15 vertex 2 must meet all four. The degree lower bounds are just the degrees in the prefix being matched. None of these filters uses the six edge sizes to be tested.
+
+At order 15 there are two host representatives (lines 34439 and 69529), two maps in each. In every map, each of the six old edges has four common first neighbors. There is exactly one new vertex of each end-copy trace, checked directly as well. Thus catalogue completeness closes the missing conditional premise of the end-copy rigidity result. At order 14 there are 3488 maps in 1135 hosts. Only four maps have the primary seed row available. Counts of maps are not counts of nonisomorphic continuations relative to the prefix. Reflection of the marked input transports the prefix; this audit uses the canonical orientation.

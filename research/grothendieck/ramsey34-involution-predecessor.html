@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>From nine pairings to a legal eight-state predecessor</title>
+<style>:root{font-family:system-ui,sans-serif;color:#1b3046;background:#eef2f6;color-scheme:light}body{margin:0;padding:clamp(12px,3vw,36px)}main{max-width:1100px;margin:auto}h1{font-size:clamp(25px,4vw,36px)}h2{font-size:21px}section{background:white;border:1px solid #d2dce7;border-radius:14px;padding:clamp(16px,3vw,28px);margin:18px 0}p,li{line-height:1.65}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}td,th{padding:10px;border:1px solid #cbd6e2;text-align:left}th{background:#edf2f7}.matrix td{text-align:center;font-weight:700}.matrix .r{color:#a51f2d;background:#fff0f0}.matrix .b{color:#1f529d;background:#edf4ff}.formula{font-family:ui-monospace,monospace;background:#f1f5f9;border-radius:8px;padding:14px;line-height:1.9}.note{padding:14px;border-radius:8px;background:#fff2dc}.small{font-size:14px;color:#52677d}a{color:#245a98}summary{font-weight:650;cursor:pointer;padding:10px 0}svg{display:block;width:100%;max-width:620px;margin:auto;height:auto}.node{fill:white;stroke:#263f58;stroke-width:2}.edge{stroke:#b52a3c;stroke-width:3;fill:none}svg text{font-family:system-ui,sans-serif;font-size:17px;text-anchor:middle;dominant-baseline:middle}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:720px){.two{grid-template-columns:1fr}}
+</style></head><body><main>
+<p class="small">Direct construction and proof · not a graph search</p><h1>Retain the involution: eight configurations work</h1>
+<p><a href="nine-antipodal-pairings.html">Previous: the residual rotation obstruction</a> · <a href="ramsey-antipodal-layers.html">Layer and circuit page</a></p>
+<section><h2>Question:</h2><p>The full quarter-turn blocks a legal eight-state coloring. Can its square survive while the eight configurations form a legal predecessor?</p></section>
+<section><h2>Answer: yes, with a retained distinction between two root pairs</h2><p>Omit q = (1234). Its squared conjugation fixes four remaining configurations and exchanges two pairs. Choose the existing pair partition x = (12)(34); the other one is y = (14)(23).</p>
+<div class="scroll"><table><thead><tr><th>Role</th><th>Configurations</th><th>Action of the retained involution</th></tr></thead><tbody>
+<tr><th>Fixed path f₁,f₂,f₃,f₄</th><td>(1432), (13)(24), (12)(34), (14)(23)</td><td>Each fixed individually</td></tr>
+<tr><th>Root pair P = {p₀,p₁}</th><td>(1324), (1423)</td><td>Exchanged</td></tr>
+<tr><th>Root pair Q = {t₀,t₁}</th><td>(1243), (1342)</td><td>Exchanged</td></tr>
+</tbody></table></div>
+<p>The two root pairs must have different internal colors. That is why the full quarter-turn, which exchanges the pairs, cannot survive. Its square can survive.</p>
+</section>
+<section><h2>The red relations</h2><div class="two"><div>
+<ol><li>The fixed states form the red path f₁–f₂–f₃–f₄.</li><li>The internal P edge p₀–p₁ is red.</li><li>Both Q states connect red to f₁ and f₄.</li><li>The P–Q red links are p₀–t₀ and p₁–t₁.</li><li>All other edges are blue.</li></ol>
+<p>The P–Q matching is induced by r ↦ q r q⁻¹. It does not require a separate alignment of the two root pairs.</p>
+<p class="note">The choice of x and the path convention are explicit constructor inputs. They are not yet derived from the original BRNN response rules.</p>
+</div><figure>
+<svg viewBox="0 0 640 600" role="img" aria-labelledby="diagram-title diagram-description"><title id="diagram-title">Eight-cycle with two opposite-vertex links</title><desc id="diagram-description">The red circuit is p0, p1, t1, f1, f2, f3, f4, t0, p0. Additional red links join t0 to f1 and t1 to f4. Every other pair is blue.</desc>
+<path class="edge" d="M320 55 L500 125 L575 300 L500 475 L320 545 L140 475 L65 300 L140 125 Z"/>
+<path class="edge" d="M140 125 L500 475 M575 300 L65 300"/>
+<g><circle class="node" cx="320" cy="55" r="27"/><text x="320" y="55">p₀</text></g>
+<g><circle class="node" cx="500" cy="125" r="27"/><text x="500" y="125">p₁</text></g>
+<g><circle class="node" cx="575" cy="300" r="27"/><text x="575" y="300">t₁</text></g>
+<g><circle class="node" cx="500" cy="475" r="27"/><text x="500" y="475">f₁</text></g>
+<g><circle class="node" cx="320" cy="545" r="27"/><text x="320" y="545">f₂</text></g>
+<g><circle class="node" cx="140" cy="475" r="27"/><text x="140" y="475">f₃</text></g>
+<g><circle class="node" cx="65" cy="300" r="27"/><text x="65" y="300">f₄</text></g>
+<g><circle class="node" cx="140" cy="125" r="27"/><text x="140" y="125">t₀</text></g>
+</svg><figcaption class="small">Only red edges are drawn. The other edges are blue. Line crossings are not vertices.</figcaption></figure></div>
+</section>
+<section><h2>Complete relation matrix</h2><p>R is red, B is blue, and — is a self-entry. All eight row references are distinct configurations from the nine-pairing carrier.</p>
+<div class="scroll"><table class="matrix"><thead><tr><th></th><th>p₀</th><th>p₁</th><th>t₁</th><th>f₁</th><th>f₂</th><th>f₃</th><th>f₄</th><th>t₀</th></tr></thead><tbody>
+<tr><th>p₀</th><td>—</td><td class="r">R</td><td class="b">B</td><td class="b">B</td><td class="b">B</td><td class="b">B</td><td class="b">B</td><td class="r">R</td></tr>
+<tr><th>p₁</th><td class="r">R</td><td>—</td><td class="r">R</td><td class="b">B</td><td class="b">B</td><td class="b">B</td><td class="b">B</td><td class="b">B</td></tr>
+<tr><th>t₁</th><td class="b">B</td><td class="r">R</td><td>—</td><td class="r">R</td><td class="b">B</td><td class="b">B</td><td class="r">R</td><td class="b">B</td></tr>
+<tr><th>f₁</th><td class="b">B</td><td class="b">B</td><td class="r">R</td><td>—</td><td class="r">R</td><td class="b">B</td><td class="b">B</td><td class="r">R</td></tr>
+<tr><th>f₂</th><td class="b">B</td><td class="b">B</td><td class="b">B</td><td class="r">R</td><td>—</td><td class="r">R</td><td class="b">B</td><td class="b">B</td></tr>
+<tr><th>f₃</th><td class="b">B</td><td class="b">B</td><td class="b">B</td><td class="b">B</td><td class="r">R</td><td>—</td><td class="r">R</td><td class="b">B</td></tr>
+<tr><th>f₄</th><td class="b">B</td><td class="b">B</td><td class="r">R</td><td class="b">B</td><td class="b">B</td><td class="r">R</td><td>—</td><td class="r">R</td></tr>
+<tr><th>t₀</th><td class="r">R</td><td class="b">B</td><td class="b">B</td><td class="r">R</td><td class="b">B</td><td class="b">B</td><td class="r">R</td><td>—</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>Why this shape is forced under the involution</h2>
+<p>Assume a legal eight-state coloring with four fixed states and two exchanged pairs. Every red degree is two or three.</p>
+<details><summary>Exactly one exchanged pair has a red internal edge</summary><p>If both internal edges are red, neither pair can have a fixed red neighbor. The degree bounds force a matching between the pairs. An unmatched blue cross-pair then combines with a blue pair of fixed vertices to make a blue four-clique.</p><p>If both internal edges are blue, each pair needs at least two fixed red neighbors. Cross-links cannot all be blue, or the four moved states form a blue four-clique. They cannot all be red, or their red degrees exceed three. A cross-matching forces disjoint two-element fixed neighborhoods. One of those neighborhoods then makes a blue four-clique with the other exchanged pair.</p><p>Both cases fail. Exactly one internal edge is red.</p></details>
+<details><summary>The fixed path and two matchings follow</summary><p>Call the red internal pair P. It has no fixed red neighbors, so its links to Q must be a red matching. Each Q vertex must then have exactly two fixed red neighbors N.</p><p>The pair N is blue. The other two fixed vertices K must be red-adjacent, or they form a blue four-clique with Q. Degree bounds force one red matching between N and K. Thus the four fixed states form the path N–K–K–N.</p></details>
+</section>
+<section><h2>Why eight works and nine does not</h2>
+<details open><summary>No forbidden clique on these eight states</summary><p>There is no red triangle: the fixed states form a path, Q attaches to its nonadjacent endpoints, and P has only its internal edge and a matching to Q.</p><p>A red-independent set uses at most one P vertex. If it also uses a Q vertex, at most one of the two fixed middle vertices is available, since they are red-adjacent. Without Q it takes at most two fixed path vertices. With both Q vertices and no P, it again takes at most one fixed middle vertex. Hence every red-independent set has size at most three: there is no blue four-clique.</p></details>
+<details open><summary>The ninth configuration cannot be attached legally</summary><p>At nine vertices, every vertex has at most three red neighbors and at most five blue neighbors. Since it has eight neighbors total, it must have exactly three red neighbors.</p><div class="formula">sum of red degrees = 9 × 3 = 27<br>sum of red degrees = 2 × number of red edges</div><p>The first is odd and the second is even. Therefore no legal nine-state coloring exists, regardless of how the omitted configuration is linked.</p></details>
+<p>We now have a concrete eight-state predecessor on eight of the nine pairings, and an exclusion of the next size. The construction is conditional on the stated retained mark and rule.</p>
+</section>
+<section><h2>Unanswered:</h2><p>Which original row or boundary relation supplies the pair-partition mark x and the fixed-path convention? The involution and Ramsey constraints force the unlabelled shape, but do not choose all its labeled incidences.</p><p>For a fixed involution, the template retains 48 labeled possibilities: 2 choices of the red internal pair, 6 choices of fixed path endpoints, and two choices for each of the two matchings. The explicit marked rule above selects one; native necessity is not claimed.</p>
+<p class="small">The classification, legality, and exclusion are direct proofs. No graph search or independence checker was run. The displayed matrix is a fixed presentation of the declared construction.</p>
+</section></main></body></html>
