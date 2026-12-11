@@ -1,0 +1,7 @@
+# Symmetry along a marked 12–17–18–19 chain
+
+Use the eight types and notation of [the two-missing-mask symmetry lemma](ramsey_two_missing_mask_parent_symmetries.md). Keep the twelve outside labels as a distinguished set, not individually fixed. At order 12 take these labels alone. At 17 adjoin hubs 1 through 5 with the induced contacts. At 18 adjoin hub 0. At 19 restore the low hub c. These are induced stages of this template, not exhaustive classifications at these orders.
+
+**Lemma.** Write H for the stabilizer of the missing pair pattern in S₂ × S₃ on special and ordinary hubs. The four marked automorphism groups, in order, are S₁₂, (C₂ × C₂) ⋊ H, (C₂ × C₂) ⋊ H, H.
+
+**Proof.** At 12 all outside permutations are allowed. On deleting hub 0 from the order-18 parent, masks 01 and 02 become singleton masks 1 and 2, each occurring twice. All eight other masks remain pairs. The doubled singleton types identify the special hubs. The added hub 0 misses exactly the four members of the doubled types. Every symmetry at 17 therefore extends uniquely to 18, and every symmetry at 18 fixes 0. At 19, c distinguishes one copy of each doubled type from the other. No independent copy swap survives. Every permutation in H still lifts uniquely by taking the c-contacting copy to its counterpart and the other copy to its counterpart. The split distinguishes the hubs, and c is the unique hub with two outside contacts. Thus the resulting group is H. The order-17 restriction is not hard: it has twins. It must not be identified with the separate hard 12+5 population.

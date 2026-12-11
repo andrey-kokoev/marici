@@ -1,0 +1,25 @@
+flowchart TB
+  goal["Ramsey growth: construct at the last legal order<br/>and exclude every larger carrier"]
+  goal --> rev["Earlier route: restrict at roots<br/>Compare retained orders with smaller maxima"]
+  goal --> grow["Earlier route: grow two matched shores<br/>Measure the change in exterior size"]
+  rev --> losses["New exclusion in the regular D = 4 branch<br/>After a tight step, for K ≥ 35 the preceding<br/>three root losses must sum to at least 17"]
+  grow --> budget["New construction test: private labels limit sharing<br/>At equality, support pairs meet once except<br/>for a perfect matching of disjoint pairs"]
+  budget --> four["Four arms: one joint assignment works<br/>At K = 4 it constructs order 17<br/>from a 12-label predecessor"]
+  budget --> six["Six arms: p = K − 4 private labels per support<br/>Target order 6K − 5; competitive only if<br/>6K − 12 ≤ M(K) ≤ 6K − 9"]
+  six --> large["Construction exists for sufficiently large p<br/>This does not settle a competitive allowance"]
+  six --> test["Finite test at p = 6: keep A,B and C,D dense<br/>Dense means every off-diagonal private contact is present"]
+  test --> priv["Private tests can pass<br/>Two index triples give a legal private assignment"]
+  priv --> pair["But two dense pairs force the triples A,C,E<br/>and B,C,E each to consist of two 9-cycles"]
+  pair --> hit["The shared label ce must hit all maximum witnesses<br/>It needs three contacts in A and three in B,<br/>with no contact between the two sets"]
+  hit --> fail["EXCLUDED: two dense pairs at p = 6<br/>Dense A,B has no contact-free 3 × 3 rectangle.<br/>Changing E,F alone cannot repair the filling."]
+  fail --> opened["OPEN: can one dense pair, or none, support<br/>a full six-arm filling at p = 6?"]
+  classDef old fill:#ecf1f5,stroke:#54697c,color:#1b3041;
+  classDef new fill:#ddf4ee,stroke:#237b66,color:#123e34;
+  classDef recent fill:#145946,stroke:#083e30,color:#fff,stroke-width:3px;
+  classDef excluded fill:#742334,stroke:#551327,color:#fff,stroke-width:3px;
+  classDef unresolved fill:#fff0cd,stroke:#966615,color:#523609;
+  class goal,rev,grow old;
+  class budget,losses,four,six,large,test,priv new;
+  class pair,hit recent;
+  class fail excluded;
+  class opened unresolved;

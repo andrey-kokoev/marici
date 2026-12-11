@@ -1,0 +1,17 @@
+# The first loss band of the unmarked joint spectrum
+
+**Observable.** Fix a live parent. On legal moves (restoration, independent deletion of old labels), let the commuting diagonal operators A and B report the child count and the count after deletion. Use joint spectral support, not eigenspace dimensions. Work in a fixed A=a fiber, allowing several restorations to give that same a. Use the loss operator A−B. Assume every singleton subset of an allowed deletion is an allowed probe for the same restored child. In this project every old-label singleton is allowed. The empty deletion gives loss zero.
+
+**Loss-band lemma.** Let λ be the least positive loss in the fiber. It equals the least singleton loss over that fiber. In a particular child let a deletion D of k≥1 old labels have individual occupancy traces w_i=Tr(K N_i), where K is the child independent-blade projector. Then
+
+$$a-b\ \ge\ \frac{2(1-2^{-k})}{k}\sum_{i\in D}w_i\ \ge\ 2(1-2^{-k})\lambda.$$
+
+If k≥2 and the labels in D do not all have the same open neighborhood in that child, the first inequality is strict. This applies to every multiple deletion in the hard order-19 family.
+
+**Blade proof.** The loss trace is Tr(K(1−∏_{i∈D}(1−N_i))). Fix the exact independent blade T on the complement of D. Since D is independent, its surviving labels generate a free exterior factor of rank r=|D minus N(T)|. In this sector the loss trace is 2^r−1, whereas the sum of the singleton occupancy traces is r 2^{r−1} (zero for r=0). For r>0 the ratio is (2/r)∑_{j=1}^r 2^{-j}, strictly decreasing in r. Thus the sector ratio is bounded below by its value at k. Sum the inequality over sectors. Each nonempty deletion loses every blade counted by any of its singleton occupancies, so the minimum positive loss is attained by a singleton. For strictness, choose a vertex adjacent to some but not all of D; it lies outside D. Its singleton blade gives a sector with 0<r<k. Conversely, for a set of independent open-neighborhood twins every sector has r=0 or k and the first inequality is an equality.
+
+**Reading the support.** In a twin-free child, losses up to and including 3λ/2 can only be singletons, and losses up to and including 7λ/4 can only be singletons or pairs. These are upper bounds on deletion size, not assignments of a unique size in every band. The statements survive the union over children with total a because λ is taken over that whole fiber. They need not survive a baseline filter that removes singleton observations or changes the minimum.
+
+**Order 19.** Write O for the twelve independent outside labels. Deleting any member of O loses at least 2^11=2048 blades. For a hub i with outside degree d, its occupancy trace is at least 2^{12−d}, from blades on i and a subset of its outside nonneighbors. Thus a positive fiber loss ℓ<2048 can use only old hubs, each with d≥12−floor(log₂ ℓ). This degree statement does not require the singleton band. For example, the known pair (8724,8637) has loss 87 and forces outside degree ≥6 for every deleted label in any realization on this split. It does not identify a named hub, establish the fiber minimum, or identify the parent.
+
+See [diagonal separation](ramsey_unmarked_diagonal_separation.md) for distinct totals and [live deletion separation](ramsey_live_restoration_deletion_separation.md) for the stronger named protocol. This lemma treats the unfiltered unmarked output. It gives necessary fiber constraints, not injectivity of that output.

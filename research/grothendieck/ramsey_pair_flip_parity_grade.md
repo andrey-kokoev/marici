@@ -1,0 +1,7 @@
+# First excess grade for constrained pair flips
+
+Fix r distinguished pairs of support labels. Suppose their effective permutation action only flips within pairs, with allowed flip vectors forming a binary subspace H of F₂^r. Let f further labels be fixed. Count all installed subsets, without a legality filter. On the four subset-blade projectors of one pair, its swap has a positive eigenspace of graded rank 1+x+x² and a negative eigenspace of graded rank x (the difference of the two singleton projectors). Take the tensor product over the pairs. The sector choosing the negative space exactly on coordinates w transforms under h by the sign (−1)^{w·h}, so survives averaging over H exactly for w in H perpendicular. Therefore the orbit-rank polynomial is
+
+$$F_H(x)=(1+x)^f\sum_{w\in H^\perp}x^{|w|}(1+x+x^2)^{r-|w|}.$$
+
+The zero word gives the independent-flip answer. If a constraint exists, the least nonzero weight in H perpendicular is the first grade with excess over the independent answer, and the excess at that grade counts minimum-weight words. Example: the diagonal two-pair flip has dual word 11 and excess x²(1+x)^f. An even-parity flip action on three pairs projects onto every two-pair flip group yet has excess x³(1+x)^f from word 111. This diagnoses a dependency in the specified action, not feasibility of a Ramsey attachment. For the concrete two-parent actions see the [parent symmetry lemma](ramsey_two_missing_mask_parent_symmetries.md).
