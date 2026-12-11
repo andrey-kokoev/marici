@@ -1,0 +1,7 @@
+# One hinge: two explicit completions
+
+Assume readback fixes S and 0<r<1. Use one hinge. Keep every observation. If the hinge is slanted, give Q and its reflected image the positive sign. Give every remaining missing pair the negative sign, except the selected vertex-image pair, which can take either sign. Select N for the right or slanted hinge, Q for the top or left hinge.
+
+Each pentagon has a positive boundary cycle and negative diagonals. Neither sign has a triangle. Thus a uniform four cannot contain three vertices of one pentagon. A four that contains a shared hinge vertex necessarily has three vertices in one pentagon. The only other possibility is two vertices off the hinge in each copy. This reduces the test to nine rectangles. On each rectangle the six pairs must include both signs after the selected pair is ignored. The exact check tests both settings of that pair, which is equivalent.
+
+In particular each open three-site path has just one negative pair: its two ends. A negative four would therefore have to use the two path ends in each copy. The following positive cross pair prevents that for each hinge g: right P--g(S) (strict strip), top P--g(P) (parallel read), left S--g(S) (marked length), slanted Q--g(Q) (construction). The last pair can already be positive; it must never be observed negative. Positive rectangles and compatibility with all exceptional observations are checked in `check_single_hinge_rectangle.py`, with no solver or stored completion. This is not yet a proof for three or more pentagons.

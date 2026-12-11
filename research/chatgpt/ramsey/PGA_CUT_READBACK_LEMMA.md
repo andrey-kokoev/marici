@@ -1,0 +1,9 @@
+# Midpoint cut from local readback compatibility (paper lemma)
+
+**Hypotheses.** The live birth state must admit its own ordered boundary under the existing `PGAAbstractJourney.Walk.read`. The construction family is the handed square on the directed mark with a symmetric truncation of the far corner. No peak relation is an input.
+
+Normalize P=(0,0), Q=(1,0), N=(0,1), F=(1,1). Write the two new sites as R=(1,1-t), S=(1-t,1) with 0<t<1. On these five sites the nearest other site on the perpendicular through P is N, and the nearest through Q is R. The wing test in `PGABoundaryReadback.wing` requires a site distinct from N, on the parallel to PQ through N, equidistant from P and Q. S is the only candidate. Its squared distances differ by (1-t)^2 - t^2 = 1-2t. Thus the reader succeeds exactly at t=1/2, before any order-four pair deduction. This is conditional on the specific reader contract, not on abstract reversibility with an arbitrary inverse.
+
+**Forward construction.** Set S equal to the meet of the opposite square side NF with the perpendicular bisector of PQ. Set R to the reflection of S in PF. The second operation expresses the assumed symmetry of the corner cut; PF need not preserve the directed mark. Equivalently R is the meet of QF with the perpendicular bisector of PN. The blade R join S cuts the square, and the retained side contains P. The construction commutes with marked similarities, including orientation reversal when the hand is carried with the frame. It needs no parameter choice, test of candidate cuts, peak sites, or completed relation. This gives the same cut blade as bisect(F,O) without admitting F as a Voronoi competitor.
+
+**Limit.** Readback alone fixes S, not R: if symmetric truncation is dropped, any R=(1,r), 0<r<1, passes the perpendicular read on the five-site seed with S fixed. The lemma selects the birth cut within its stated family; it does not derive the reader, require a square, or require the peak copies.
