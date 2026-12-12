@@ -1,0 +1,11 @@
+# Candidate local law: offset a nearest-site diagram
+
+Freeze this candidate before testing it. Domain: an ordered, distinctly marked polyline with observed consecutive segments, whose marked edge has a binary observation. This is not a seed law. Do not import a site target, audit, shape reader, or earlier move into the law.
+
+For each ordered segment separately, sample the nearest-endpoint diagram *on that segment*: its boundary endpoints, and the bisector crossing between them. For two distinct endpoints the crossing is their midpoint. Translate all samples by the same normal to the fixed frame segment, of the frame segment's own length. Use the positive frame normal if the observation of the traversed segment equals the axis color; use the negative normal otherwise. Translation uses only midpoints and right-angle turns. Insert the translated samples in traversal order before the right endpoint. Do not suppress intersections or switch moves if the polyline self-intersects; a duplicate is a defect. This operation is a sampled parallel offset, not completion of a recognized polygon.
+
+Compute nearest owners among *all* retained sites, not only the incident segment. Across rows (one retained and one new site), use the marked edge color if the retained site is the unique nearest owner of the new site. Inside the new row, use that color if the two sets of nearest owners intersect. Otherwise use the opposite color. These tests distinguish projection onto one site from membership in a common closed nearest-site cell. Use `closer` for strict distance comparison. Keep every old-to-old query unchanged. Diagonals of fresh sites and queries outside the support have no evidence. No new relation is stored in a proof field.
+
+Reverse on the image: start at the first retained entry. For each segment, skip its translated boundary/crossing/boundary samples, then keep its right endpoint. Restore observations by restriction to the retained support. This requires the parent to be blank off its support. It does not require a saved parent or a graph audit. The positions removed do not depend on the sign of translation.
+
+Check conformance and actual descent separately from the destination test. A successful local check is not authority to dispatch to this rule on a special cell. Do not change the candidate if repeating it fails.
