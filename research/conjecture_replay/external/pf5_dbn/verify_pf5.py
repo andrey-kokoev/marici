@@ -1,5 +1,11 @@
 # Copyright (C) 2026 Wojciech Michałowski
 #
+# MARICI MODIFICATION NOTICE
+# 2026-09-14 (commit 3d88e83cba9c): Marici modified this program to stop
+# after the Proposition 4.3 certificate and skip the later Table 5 checks.
+# 2026-12-22: Added this notice. The modified program remains under the
+# GNU General Public License, version 3 or later. See LICENSE.
+#
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation, either version 3 of the License, or
